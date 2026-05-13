@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДЭ БУ — Вариант 2 | Хлебный дом</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle" aria-label="Меню">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right">
+    <span class="header-badge">09.02.07 · ГИА · Базовый</span>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="content">
+
+    <div class="hero">
+      <h1>Подготовка к ДЭ БУ — Вариант 2</h1>
+      <p>Задание разработано на основе официального КОД 09.02.07-5-2026.<br>
+         Предметная область: <strong>ООО «Хлебный дом»</strong> — производство хлебобулочных изделий.</p>
+      <span class="badge">Это не эталонный пример — материал для подготовки к демоэкзамену.</span>
+    </div>
+
+    <div class="callout info">
+      <strong>Специальность:</strong> 09.02.07 Информационные системы и программирование &nbsp;·&nbsp;
+      <strong>Уровень:</strong> Базовый (ДЭ БУ) &nbsp;·&nbsp;
+      <strong>Продолжительность:</strong> 2 ч. 30 мин. &nbsp;·&nbsp;
+      <strong>Максимальный балл:</strong> 50
+    </div>
+
+    <h2>Модули базового уровня</h2>
+
+    <div class="cards">
+      <a class="card" href="module1.html">
+        <div class="card-num">01</div>
+        <div class="card-title">Проектирование ER-диаграммы</div>
+        <div class="card-desc">Спроектировать ER-диаграмму в 3НФ, сохранить в PDF</div>
+        <span class="card-time">⏱ 20 мин.</span>
+      </a>
+      <a class="card" href="module2.html">
+        <div class="card-num">02</div>
+        <div class="card-title">Разработка базы данных</div>
+        <div class="card-desc">Создать БД по ER-диаграмме, импортировать Заказчики.json</div>
+        <span class="card-time">⏱ 30 мин.</span>
+      </a>
+      <a class="card" href="module3.html">
+        <div class="card-num">03</div>
+        <div class="card-title">Создание запроса</div>
+        <div class="card-desc">SQL-запрос расчёта полной стоимости заказа</div>
+        <span class="card-time">⏱ 20 мин.</span>
+      </a>
+      <a class="card" href="module4.html">
+        <div class="card-num">04</div>
+        <div class="card-title">Разработка ИС</div>
+        <div class="card-desc">Авторизация, CAPTCHA-пазл, блокировка, панель администратора</div>
+        <span class="card-time">⏱ 60 мин.</span>
+      </a>
+      <a class="card" href="module5.html">
+        <div class="card-num">05</div>
+        <div class="card-title">Проектная документация</div>
+        <div class="card-desc">Пояснительная записка, ТЗ, руководство пользователя</div>
+        <span class="card-time">⏱ 20 мин.</span>
+      </a>
+    </div>
+
+    <h2>Распределение баллов</h2>
+    <div class="table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr><th>№</th><th>Критерий оценивания</th><th>Модуль</th><th>Баллы</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Сбор исходных данных для разработки проектной документации</td><td>М1</td><td>6,00</td></tr>
+          <tr><td>2</td><td>Осуществление администрирования отдельных компонент серверов</td><td>М2</td><td>6,00</td></tr>
+          <tr><td>3</td><td>Выявление технических проблем при эксплуатации БД и серверов</td><td>М2, М3</td><td>11,00</td></tr>
+          <tr><td>4</td><td>Произведение разработки модулей ИС в соответствии с ТЗ</td><td>М4</td><td>10,00</td></tr>
+          <tr><td>5</td><td>Разработка подсистем безопасности ИС</td><td>М4</td><td>8,00</td></tr>
+          <tr><td>6</td><td>Разработка проектной документации на ИС</td><td>М5</td><td>6,00</td></tr>
+          <tr><td>7</td><td>Использование современных средств поиска и анализа информации</td><td>М1, М5</td><td>3,00</td></tr>
+          <tr class="score-total"><td colspan="3"><strong>ИТОГО</strong></td><td><strong>50,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Предметная область</h2>
+    <p>Компания <strong>ООО «Хлебный дом»</strong> производит хлебобулочные изделия согласно
+    установленным спецификациям и реализует готовую продукцию заказчикам.
+    Каждое изделие имеет свою цену, зависящую от стоимости материалов.</p>
+
+    <h3>Исходные данные варианта</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Документ</th><th>Содержание</th></tr></thead>
+        <tbody>
+          <tr><td>Заказ покупателя</td><td>Заказ №1 от 12.05.2025 на 3 770,00 руб. (3 наименования)</td></tr>
+          <tr><td>Производство</td><td>Производственный заказ на хлеб белый пшеничный 500г.</td></tr>
+          <tr><td>Спецификация</td><td>«Основной белый хлеб» — нормы расхода 5 материалов</td></tr>
+          <tr><td>Цены</td><td>Прайс-лист: 4 вида продукции, 7 видов материалов</td></tr>
+          <tr><td>Заказчики.json</td><td>6 контрагентов (поставщики и покупатели)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+  <div class="callout info" style="margin-top:8px">
+    <strong>📋 Критерии оценивания (Таблица 7 КОД 09.02.07-5-2026):</strong>
+    М1 — 8 б. &nbsp;|&nbsp; М2 — 11 б. &nbsp;|&nbsp; М3 — 6 б. &nbsp;|&nbsp; М4 — 19 б. &nbsp;|&nbsp; М5 — 6 б. &nbsp;|&nbsp; <strong>ИТОГО 50 б.</strong>
+    &nbsp;&nbsp;<a href="criteria.html">Подробные критерии (49 подкритериев) →</a>
+  </div>
+</main>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

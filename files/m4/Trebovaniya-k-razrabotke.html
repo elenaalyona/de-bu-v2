@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Требования к разработке — Хлебный дом</title>
+  <style>
+    @page { size: A4; margin: 20mm 20mm 25mm; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14pt; line-height: 1.5;
+      color: #111; max-width: 780px; margin: 0 auto; padding: 32px;
+    }
+    h1 { font-size: 16pt; text-align: center; text-transform: uppercase;
+         letter-spacing: .05em; margin-bottom: 4px; }
+    .subtitle { text-align: center; font-size: 13pt; color: #444; margin-bottom: 24px; }
+    h2 { font-size: 14pt; margin-top: 24px; margin-bottom: 6px;
+         border-bottom: 1px solid #888; padding-bottom: 4px; }
+    h3 { font-size: 13pt; margin-top: 16px; margin-bottom: 4px; }
+    ul, ol { margin: 6px 0 6px 24px; }
+    li { margin-bottom: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13pt; }
+    th { background: #f0e8d8; font-weight: bold; padding: 6px 10px;
+         border: 1px solid #aaa; text-align: left; }
+    td { padding: 5px 10px; border: 1px solid #bbb; vertical-align: top; }
+    .stamp { border: 2px solid #888; display: inline-block;
+             padding: 8px 20px; margin: 0 0 20px 0; font-size: 12pt; color: #555; }
+    .note { background: #fffbe6; border-left: 4px solid #f0a000;
+            padding: 8px 12px; margin: 12px 0; font-size: 12pt; }
+    @media print {
+      .no-print { display: none; }
+      body { padding: 0; }
+    }
+    .print-btn {
+      display: inline-block; margin-bottom: 24px;
+      padding: 10px 20px; background: #1565C0; color: #fff;
+      border: none; border-radius: 6px; font-size: 13pt;
+      cursor: pointer; font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">🖨 Распечатать / Сохранить PDF</button>
+
+<div class="stamp">КОД 09.02.07-5-2026 &nbsp;|&nbsp; ДЭ БУ Вариант 2</div>
+
+<h1>Требования к разработке<br>информационной системы</h1>
+<div class="subtitle">Предприятие «Хлебный дом» &nbsp;|&nbsp; Модуль 4</div>
+
+<h2>1. Общие сведения</h2>
+<table>
+  <tr><th>Параметр</th><th>Значение</th></tr>
+  <tr><td>Платформа</td><td>Microsoft .NET Framework 4.x / .NET 6+, Windows Forms (WinForms)</td></tr>
+  <tr><td>Язык разработки</td><td>C#</td></tr>
+  <tr><td>СУБД</td><td>MySQL (через Connector/NET) или MS SQL Server</td></tr>
+  <tr><td>Название приложения</td><td>Должно включать название компании: <strong>«Хлебный дом»</strong></td></tr>
+  <tr><td>Целевая ОС</td><td>Windows 10 / 11 (x64)</td></tr>
+</table>
+
+<h2>2. Требования к архитектуре</h2>
+<ul>
+  <li>Каждая сущность предметной области реализуется <strong>отдельным классом</strong>.</li>
+  <li>Файловая структура проекта отражает логику приложения (папки: <code>Forms</code>, <code>Models</code>, <code>Services</code>, <code>Resources</code>).</li>
+  <li>Соединение с базой данных инкапсулировано в отдельном классе или методе.</li>
+  <li>Не более <strong>одной команды в строке кода</strong>.</li>
+  <li>Не допускается использование имён по умолчанию для форм (<code>Form1</code>, <code>MainWindow</code>) и элементов управления (<code>button3</code>, <code>label1</code>).</li>
+</ul>
+
+<h2>3. Требования к интерфейсу</h2>
+
+<h3>3.1 Единый стиль</h3>
+<ul>
+  <li>Единая цветовая схема и шрифт во всех окнах приложения.</li>
+  <li>Логотип или название компании присутствует на главной форме.</li>
+  <li>Все надписи на кнопках и заголовках — <strong>на русском языке</strong>.</li>
+</ul>
+
+<h3>3.2 Окна и заголовки</h3>
+<table>
+  <tr><th>Форма</th><th>Заголовок окна</th></tr>
+  <tr><td>Авторизация</td><td>Хлебный дом — Вход в систему</td></tr>
+  <tr><td>Рабочий стол администратора</td><td>Хлебный дом — Управление пользователями</td></tr>
+  <tr><td>Рабочий стол пользователя</td><td>Хлебный дом — Рабочий стол</td></tr>
+  <tr><td>Диалог добавления/редактирования</td><td>Хлебный дом — Редактирование пользователя</td></tr>
+</table>
+
+<h3>3.3 Масштабирование и ограничения</h3>
+<ul>
+  <li>Установить <strong>минимальный размер окна</strong> (MinimumSize) для всех форм.</li>
+  <li>Элементы управления должны корректно выглядеть при растяжении окна (Anchor / Dock).</li>
+  <li>Шрифт основных элементов: Arial, Segoe UI или аналогичный — размер не менее 10pt.</li>
+</ul>
+
+<h3>3.4 Сообщения об ошибках</h3>
+<table>
+  <tr><th>Ситуация</th><th>Тип MessageBox</th><th>Текст сообщения</th></tr>
+  <tr>
+    <td>Неверный логин / пароль</td>
+    <td>MessageBoxIcon.Warning</td>
+    <td>Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные</td>
+  </tr>
+  <tr>
+    <td>Успешная авторизация</td>
+    <td>MessageBoxIcon.Information</td>
+    <td>Вы успешно авторизовались</td>
+  </tr>
+  <tr>
+    <td>Учётная запись заблокирована</td>
+    <td>MessageBoxIcon.Error</td>
+    <td>Вы заблокированы. Обратитесь к администратору</td>
+  </tr>
+  <tr>
+    <td>Пустые поля при входе</td>
+    <td>MessageBoxIcon.Warning</td>
+    <td>Заполните поля Логин и Пароль</td>
+  </tr>
+  <tr>
+    <td>Логин уже существует</td>
+    <td>MessageBoxIcon.Warning</td>
+    <td>Пользователь с таким логином уже существует</td>
+  </tr>
+  <tr>
+    <td>Ошибка соединения с БД</td>
+    <td>MessageBoxIcon.Error</td>
+    <td>Ошибка подключения к базе данных: [текст исключения]</td>
+  </tr>
+</table>
+
+<h2>4. Требования к форме авторизации</h2>
+<ul>
+  <li>Поля <strong>«Логин»</strong> и <strong>«Пароль»</strong> — обязательны для заполнения.</li>
+  <li>Поле пароля — скрытый ввод (<code>PasswordChar = '*'</code>).</li>
+  <li>Кнопка <strong>«Войти»</strong>.</li>
+  <li>Интерактивная <strong>капча-пазл</strong> из 4 фрагментов (1.png, 2.png, 3.png, 4.png).</li>
+  <li>После 3 неверных попыток учётная запись блокируется; счётчик сбрасывается при успехе.</li>
+</ul>
+
+<h2>5. Капча-пазл</h2>
+<div class="note">
+  В приложении предоставлены 4 файла: <strong>1.png, 2.png, 3.png, 4.png</strong> — фрагменты
+  единого изображения (2×2 или 1×4 на усмотрение разработчика).
+</div>
+<ul>
+  <li>Фрагменты отображаются в <strong>перемешанном</strong> порядке.</li>
+  <li>Пользователь собирает изображение (drag-and-drop или выбор позиции).</li>
+  <li>Система проверяет правильность расположения всех 4 фрагментов.</li>
+  <li>При правильной сборке — кнопка «Войти» становится активна.</li>
+  <li>Каждая неверная попытка входа (неверный пароль или неверный пазл) увеличивает счётчик.</li>
+</ul>
+
+<h2>6. Требования к безопасности</h2>
+<ul>
+  <li>Пароли хранятся в базе данных в виде <strong>хэша SHA-256</strong>.</li>
+  <li>Поле пароля не отображает символы (<code>PasswordChar</code>).</li>
+  <li>Заблокированный пользователь не может войти в систему.</li>
+</ul>
+
+<h2>7. Требования к функционалу администратора</h2>
+<table>
+  <tr><th>Функция</th><th>Описание</th></tr>
+  <tr><td>Просмотр</td><td>Таблица со всеми пользователями (логин, роль, статус блокировки)</td></tr>
+  <tr><td>Добавление</td><td>Форма добавления с проверкой уникальности логина</td></tr>
+  <tr><td>Редактирование</td><td>Изменение роли, пароля (с хэшированием) текущих пользователей</td></tr>
+  <tr><td>Снятие блокировки</td><td>Сброс блокировки и обнуление счётчика попыток</td></tr>
+</table>
+
+<h2>8. Именование элементов управления</h2>
+<table>
+  <tr><th>Элемент</th><th>Рекомендуемый префикс / пример</th></tr>
+  <tr><td>Button</td><td><code>btn</code> → <code>btnVoyti</code>, <code>btnDobavit</code></td></tr>
+  <tr><td>TextBox</td><td><code>txt</code> → <code>txtLogin</code>, <code>txtParol</code></td></tr>
+  <tr><td>Label</td><td><code>lbl</code> → <code>lblLogin</code>, <code>lblStatus</code></td></tr>
+  <tr><td>DataGridView</td><td><code>dgv</code> → <code>dgvPolzovateli</code></td></tr>
+  <tr><td>PictureBox (пазл)</td><td><code>pbPazl1</code> … <code>pbPazl4</code></td></tr>
+  <tr><td>Panel</td><td><code>pnl</code> → <code>pnlKapcha</code></td></tr>
+  <tr><td>Form</td><td><code>FrmAvtorizaciya</code>, <code>FrmAdmin</code>, <code>FrmPolzovatel</code></td></tr>
+</table>
+
+<p style="margin-top:32px; text-align:center; font-size:12pt; color:#666">
+  ДЭ БУ &nbsp;|&nbsp; 09.02.07 «Информационные системы и программирование» &nbsp;|&nbsp; Вариант 2
+</p>
+
+</body>
+</html>

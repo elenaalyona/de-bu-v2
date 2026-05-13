@@ -1,0 +1,739 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 4. Пример решения — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .step{display:flex;gap:16px;margin-bottom:24px}
+    .step-num{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+    .step-body{flex:1}.step-body h3{margin-top:0}
+    .click{background:#E3F2FD;border:1px solid #90CAF9;border-radius:5px;padding:2px 8px;font-weight:700;font-size:13px;color:var(--primary-dark)}
+    .file-label{display:inline-block;background:#263238;color:#80CBC4;padding:4px 14px;border-radius:6px 6px 0 0;font-size:12px;font-weight:700;font-family:monospace;margin-bottom:-1px}
+    .file-label+pre{border-radius:0 6px 6px 6px;margin-top:0}
+    .ctrl-table td:first-child{font-family:monospace;font-size:13px;color:var(--primary)}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right"><span class="header-badge">09.02.07 · ГИА · Базовый</span></div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main"><div class="content">
+
+  <div class="breadcrumb">
+    <a href="index.html">Главная</a> › <a href="module4.html">Модуль 4</a> › <span>Пример решения</span>
+  </div>
+  <div class="module-header">
+    <div class="module-num">4</div>
+    <div class="module-meta">
+      <h1>Пример решения: ИС на C# WinForms</h1>
+      <span class="time-badge">⏱ 60 минут</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('setup')">1. Создание проекта</button>
+    <button class="tab-btn" onclick="switchTab('db')">2. БД таблица</button>
+    <button class="tab-btn" onclick="switchTab('classes')">3. Классы</button>
+    <button class="tab-btn" onclick="switchTab('login')">4. LoginForm</button>
+    <button class="tab-btn" onclick="switchTab('admin')">5. AdminForm</button>
+    <button class="tab-btn" onclick="switchTab('captcha')">6. Капча</button>
+  </div>
+
+  <!-- 1. Создание проекта -->
+  <div id="tab-setup" class="tab-pane active">
+    <h2>Шаг 1. Создание проекта</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Создать новый проект</h3>
+        <p>Visual Studio → <span class="click">Создать проект</span> → выбрать <strong>«Windows Forms App (.NET)»</strong> (C#).<br>
+        Имя проекта: <code>HlebnyDom</code>. Нажмите <span class="click">Создать</span>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Установить пакет MySQL</h3>
+        <p>Меню <strong>Инструменты → Диспетчер пакетов NuGet → Консоль диспетчера пакетов</strong>.<br>
+        Введите команду и нажмите Enter:</p>
+        <pre>Install-Package MySql.Data</pre>
+        <p>Дождитесь сообщения «Successfully installed».</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Создать папки в проекте</h3>
+        <p>В <strong>Обозревателе решений</strong> правая кнопка на проекте → <span class="click">Добавить → Создать папку</span>. Создайте папки:</p>
+        <ul>
+          <li><code>Models</code></li>
+          <li><code>Helpers</code></li>
+          <li><code>Forms</code></li>
+        </ul>
+        <p>Переместите <code>Form1.cs</code> в папку <code>Forms</code> и переименуйте в <code>LoginForm.cs</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Скопировать изображения для капчи</h3>
+        <p>Создайте папку <code>images</code> внутри папки проекта (там, где <code>.csproj</code>).<br>
+        Скопируйте туда файлы <code>1.png</code>, <code>2.png</code>, <code>3.png</code>, <code>4.png</code> из приложения к Модулю 4.</p>
+        <p>В Visual Studio: выделите их в Обозревателе, в свойствах установите <strong>«Копировать в выходной каталог»</strong> = <code>Копировать, если новее</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. БД -->
+  <div id="tab-db" class="tab-pane">
+    <h2>Шаг 2. Создать таблицу Пользователи в БД</h2>
+    <p>Откройте phpMyAdmin, выберите базу <code>hlebny_dom</code>, вкладка <strong>SQL</strong>, выполните:</p>
+    <pre>CREATE TABLE polzovateli (
+    id           INT          NOT NULL AUTO_INCREMENT,
+    login        VARCHAR(100) NOT NULL UNIQUE,
+    parol        VARCHAR(255) NOT NULL,
+    rol          VARCHAR(50)  NOT NULL DEFAULT 'Пользователь',
+    zablokirovan TINYINT(1)   NOT NULL DEFAULT 0,
+    popytki      INT          NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</pre>
+
+    <p>Добавьте тестового администратора. Пароль <code>admin123</code> в виде SHA-256 хэша:</p>
+    <pre>-- Хэш SHA-256 от строки "admin123"
+INSERT INTO polzovateli (login, parol, rol) VALUES
+('admin',
+ '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a',
+ 'Администратор');
+
+-- Обычный пользователь, пароль "user123"
+INSERT INTO polzovateli (login, parol, rol) VALUES
+('user1',
+ '0b14d501a594442a01c6859541b2d62e330b4d15f3b6fabb9c4a12e13cc7a26',
+ 'Пользователь');</pre>
+
+    <div class="callout info">
+      <strong>Как получить хэш своего пароля?</strong> В коде используйте <code>HashHelper.Hash("ваш_пароль")</code>
+      и выведите результат через <code>MessageBox.Show()</code> — скопируйте и вставьте в БД.
+    </div>
+  </div>
+
+  <!-- 3. Классы -->
+  <div id="tab-classes" class="tab-pane">
+    <h2>Шаг 3. Создаём вспомогательные классы</h2>
+
+    <span class="file-label">Models/User.cs</span>
+    <pre>namespace HlebnyDom.Models
+{
+    public class User
+    {
+        public int    Id           { get; set; }
+        public string Login        { get; set; } = "";
+        public string Parol        { get; set; } = "";
+        public string Rol          { get; set; } = "Пользователь";
+        public bool   Zablokirovan { get; set; }
+        public int    Popytki      { get; set; }
+    }
+}</pre>
+
+    <span class="file-label">Helpers/HashHelper.cs</span>
+    <pre>using System.Security.Cryptography;
+using System.Text;
+
+namespace HlebnyDom.Helpers
+{
+    public static class HashHelper
+    {
+        public static string Hash(string input)
+        {
+            using var sha = SHA256.Create();
+            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(input));
+            return Convert.ToHexString(bytes).ToLower();
+        }
+    }
+}</pre>
+
+    <span class="file-label">Helpers/DbHelper.cs</span>
+    <pre>using MySql.Data.MySqlClient;
+using HlebnyDom.Models;
+using System.Collections.Generic;
+
+namespace HlebnyDom.Helpers
+{
+    public static class DbHelper
+    {
+        // ← Измените Pwd= на ваш пароль MySQL, если он задан
+        private const string Conn =
+            "Server=localhost;Database=hlebny_dom;Uid=root;Pwd=;CharSet=utf8mb4;";
+
+        public static User? GetUser(string login)
+        {
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                "SELECT * FROM polzovateli WHERE login=@l LIMIT 1", c);
+            cmd.Parameters.AddWithValue("@l", login);
+            using var r = cmd.ExecuteReader();
+            if (!r.Read()) return null;
+            return Map(r);
+        }
+
+        public static List&lt;User&gt; GetAll()
+        {
+            var list = new List&lt;User&gt;();
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            using var r = new MySqlCommand(
+                "SELECT * FROM polzovateli ORDER BY id", c).ExecuteReader();
+            while (r.Read()) list.Add(Map(r));
+            return list;
+        }
+
+        public static bool Add(User u)
+        {
+            if (GetUser(u.Login) != null) return false;
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                "INSERT INTO polzovateli(login,parol,rol) VALUES(@l,@p,@r)", c);
+            cmd.Parameters.AddWithValue("@l", u.Login);
+            cmd.Parameters.AddWithValue("@p", HashHelper.Hash(u.Parol));
+            cmd.Parameters.AddWithValue("@r", u.Rol);
+            cmd.ExecuteNonQuery();
+            return true;
+        }
+
+        public static void Update(User u)
+        {
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                "UPDATE polzovateli SET rol=@r,zablokirovan=@z,popytki=@p WHERE id=@id", c);
+            cmd.Parameters.AddWithValue("@r",  u.Rol);
+            cmd.Parameters.AddWithValue("@z",  u.Zablokirovan ? 1 : 0);
+            cmd.Parameters.AddWithValue("@p",  u.Popytki);
+            cmd.Parameters.AddWithValue("@id", u.Id);
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void IncAttempts(string login)
+        {
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                @"UPDATE polzovateli
+                  SET popytki = popytki + 1,
+                      zablokirovan = IF(popytki + 1 >= 3, 1, 0)
+                  WHERE login = @l", c);
+            cmd.Parameters.AddWithValue("@l", login);
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void ResetAttempts(int id)
+        {
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                "UPDATE polzovateli SET popytki=0 WHERE id=@id", c);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void Unblock(int id)
+        {
+            using var c = new MySqlConnection(Conn);
+            c.Open();
+            var cmd = new MySqlCommand(
+                "UPDATE polzovateli SET zablokirovan=0,popytki=0 WHERE id=@id", c);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
+
+        private static User Map(MySqlDataReader r) => new()
+        {
+            Id           = r.GetInt32("id"),
+            Login        = r.GetString("login"),
+            Parol        = r.GetString("parol"),
+            Rol          = r.GetString("rol"),
+            Zablokirovan = r.GetInt32("zablokirovan") == 1,
+            Popytki      = r.GetInt32("popytki")
+        };
+    }
+}</pre>
+  </div>
+
+  <!-- 4. LoginForm -->
+  <div id="tab-login" class="tab-pane">
+    <h2>Шаг 4. Форма авторизации (LoginForm)</h2>
+
+    <h3>4.1 Размещение элементов на форме (дизайнер)</h3>
+    <div class="table-wrap">
+      <table class="ctrl-table">
+        <thead><tr><th>Элемент</th><th>Name</th><th>Text / свойства</th></tr></thead>
+        <tbody>
+          <tr><td>Label</td><td>lblTitle</td><td>Text = «Хлебный дом — Вход в систему», Font = 14px Bold</td></tr>
+          <tr><td>Label</td><td>lblLogin</td><td>Text = «Логин:»</td></tr>
+          <tr><td>TextBox</td><td>txtLogin</td><td></td></tr>
+          <tr><td>Label</td><td>lblParol</td><td>Text = «Пароль:»</td></tr>
+          <tr><td>TextBox</td><td>txtParol</td><td>PasswordChar = *</td></tr>
+          <tr><td>Panel</td><td>pnlCaptcha</td><td>Size = 304×304, BorderStyle = FixedSingle</td></tr>
+          <tr><td>Label</td><td>lblCaptchaHint</td><td>Text = «Нажмите на два фрагмента, чтобы поменять их местами»</td></tr>
+          <tr><td>Button</td><td>btnVoyti</td><td>Text = «Войти», Size = 120×36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Размер формы: <code>420 × 560</code>. В свойствах формы: <code>MinimumSize = 420, 560</code>.</p>
+
+    <h3>4.2 Код LoginForm.cs</h3>
+    <span class="file-label">Forms/LoginForm.cs</span>
+    <pre>using System;
+using System.Windows.Forms;
+using HlebnyDom.Helpers;
+using HlebnyDom.Models;
+
+namespace HlebnyDom.Forms
+{
+    public partial class LoginForm : Form
+    {
+        // Хранит, решён ли пазл
+        private bool _captchaSolved = false;
+
+        // Простая капча без отдельного класса:
+        // 4 кнопки-фрагмента, которые меняются местами при кликах
+        private readonly Button[] _pieces = new Button[4];
+        private readonly string[] _images = new string[4]; // пути к изображениям
+        private readonly int[] _order = { 0, 1, 2, 3 };
+        private int _selected = -1;
+
+        public LoginForm()
+        {
+            InitializeComponent();
+            Text = "Хлебный дом — Вход в систему";
+            MinimumSize = new System.Drawing.Size(420, 560);
+            InitCaptcha();
+        }
+
+        // ── Инициализация капчи ───────────────────────────────────────────
+        private void InitCaptcha()
+        {
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            for (int i = 0; i < 4; i++)
+            {
+                _images[i] = System.IO.Path.Combine(baseDir, "images", $"{i+1}.png");
+                _pieces[i] = new Button
+                {
+                    Size = new System.Drawing.Size(148, 148),
+                    FlatStyle = FlatStyle.Flat,
+                    Tag = i
+                };
+                if (System.IO.File.Exists(_images[i]))
+                {
+                    _pieces[i].Image = System.Drawing.Image.FromFile(_images[i]);
+                    _pieces[i].ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+                }
+                int idx = i;
+                _pieces[i].Click += (s, e) => PieceClick(idx);
+                pnlCaptcha.Controls.Add(_pieces[i]);
+            }
+            Shuffle();
+        }
+
+        // ── Перемешать фрагменты ──────────────────────────────────────────
+        private void Shuffle()
+        {
+            var rnd = new Random();
+            for (int i = 3; i > 0; i--)
+            {
+                int j = rnd.Next(i + 1);
+                (_order[i], _order[j]) = (_order[j], _order[i]);
+            }
+            UpdatePositions();
+            _captchaSolved = false;
+        }
+
+        // ── Обновить расположение фрагментов ─────────────────────────────
+        private void UpdatePositions()
+        {
+            int[,] pos = { {2,2},{152,2},{2,152},{152,152} };
+            for (int slot = 0; slot < 4; slot++)
+            {
+                _pieces[_order[slot]].Location =
+                    new System.Drawing.Point(pos[slot,0], pos[slot,1]);
+            }
+        }
+
+        // ── Клик по фрагменту пазла ───────────────────────────────────────
+        private void PieceClick(int pieceIdx)
+        {
+            if (_selected == -1)
+            {
+                _selected = pieceIdx;
+                _pieces[pieceIdx].FlatAppearance.BorderColor =
+                    System.Drawing.Color.Blue;
+                _pieces[pieceIdx].FlatAppearance.BorderSize = 3;
+            }
+            else
+            {
+                // Найти позиции двух выбранных фрагментов и поменять
+                int posA = Array.IndexOf(_order, _selected);
+                int posB = Array.IndexOf(_order, pieceIdx);
+                (_order[posA], _order[posB]) = (_order[posB], _order[posA]);
+                UpdatePositions();
+
+                // Сбросить выделение
+                _pieces[_selected].FlatAppearance.BorderSize = 0;
+                _selected = -1;
+
+                // Проверить правильность
+                _captchaSolved = IsSolved();
+                lblCaptchaHint.Text = _captchaSolved
+                    ? "✓ Пазл собран верно!"
+                    : "Нажмите на два фрагмента, чтобы поменять их местами";
+            }
+        }
+
+        // ── Проверить правильность пазла ─────────────────────────────────
+        private bool IsSolved()
+        {
+            for (int i = 0; i < 4; i++)
+                if (_order[i] != i) return false;
+            return true;
+        }
+
+        // ── Нажатие кнопки «Войти» ────────────────────────────────────────
+        private void BtnVoyti_Click(object sender, EventArgs e)
+        {
+            // Проверка заполненности полей
+            if (string.IsNullOrWhiteSpace(txtLogin.Text) ||
+                string.IsNullOrWhiteSpace(txtParol.Text))
+            {
+                MessageBox.Show(
+                    "Поля «Логин» и «Пароль» обязательны для заполнения.",
+                    "Ошибка ввода",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Проверка капчи
+            if (!_captchaSolved)
+            {
+                MessageBox.Show(
+                    "Сначала соберите пазл.",
+                    "Капча не пройдена",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Получить пользователя из БД
+            User? user;
+            try
+            {
+                user = DbHelper.GetUser(txtLogin.Text.Trim());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Ошибка подключения к базе данных:\n" + ex.Message,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            // Неверный логин или пароль
+            if (user == null ||
+                user.Parol != HashHelper.Hash(txtParol.Text))
+            {
+                DbHelper.IncAttempts(txtLogin.Text.Trim());
+                Shuffle(); // сбрасываем пазл
+                MessageBox.Show(
+                    "Вы ввели неверный логин или пароль. " +
+                    "Пожалуйста проверьте ещё раз введенные данные.",
+                    "Ошибка авторизации",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            // Заблокирован
+            if (user.Zablokirovan)
+            {
+                MessageBox.Show(
+                    "Вы заблокированы. Обратитесь к администратору.",
+                    "Доступ запрещён",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            // Успешный вход
+            DbHelper.ResetAttempts(user.Id);
+            MessageBox.Show(
+                "Вы успешно авторизовались.",
+                "Успех",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            if (user.Rol == "Администратор")
+                new AdminForm(user).Show();
+            else
+                new UserForm(user).Show();
+
+            Hide();
+        }
+    }
+}</pre>
+  </div>
+
+  <!-- 5. AdminForm -->
+  <div id="tab-admin" class="tab-pane">
+    <h2>Шаг 5. Форма администратора (AdminForm)</h2>
+
+    <h3>5.1 Элементы формы</h3>
+    <div class="table-wrap">
+      <table class="ctrl-table">
+        <thead><tr><th>Элемент</th><th>Name</th><th>Свойства</th></tr></thead>
+        <tbody>
+          <tr><td>DataGridView</td><td>dgvUsers</td><td>Dock = Fill (или Top, Height = 250), ReadOnly = true, SelectionMode = FullRowSelect</td></tr>
+          <tr><td>GroupBox</td><td>grpAdd</td><td>Text = «Добавить пользователя»</td></tr>
+          <tr><td>TextBox</td><td>txtNewLogin</td><td>PlaceholderText = «Логин»</td></tr>
+          <tr><td>TextBox</td><td>txtNewParol</td><td>PlaceholderText = «Пароль», PasswordChar = *</td></tr>
+          <tr><td>ComboBox</td><td>cmbRol</td><td>Items: «Пользователь», «Администратор»; SelectedIndex = 0</td></tr>
+          <tr><td>Button</td><td>btnAdd</td><td>Text = «Добавить»</td></tr>
+          <tr><td>Button</td><td>btnUnblock</td><td>Text = «Снять блокировку»</td></tr>
+          <tr><td>Button</td><td>btnSaveRol</td><td>Text = «Сохранить роль»</td></tr>
+          <tr><td>ComboBox</td><td>cmbEditRol</td><td>Items: «Пользователь», «Администратор»</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Размер формы: <code>700 × 500</code>. MinimumSize = <code>700, 500</code>.</p>
+
+    <h3>5.2 Код AdminForm.cs</h3>
+    <span class="file-label">Forms/AdminForm.cs</span>
+    <pre>using System;
+using System.Windows.Forms;
+using HlebnyDom.Helpers;
+using HlebnyDom.Models;
+
+namespace HlebnyDom.Forms
+{
+    public partial class AdminForm : Form
+    {
+        private readonly User _me;
+
+        public AdminForm(User currentUser)
+        {
+            InitializeComponent();
+            _me  = currentUser;
+            Text = "Хлебный дом — Управление пользователями";
+            MinimumSize = new System.Drawing.Size(700, 500);
+            cmbRol.SelectedIndex = 0;
+            LoadUsers();
+        }
+
+        // ── Загрузить пользователей в таблицу ────────────────────────────
+        private void LoadUsers()
+        {
+            try
+            {
+                var users = DbHelper.GetAll();
+                dgvUsers.DataSource = users;
+                if (dgvUsers.Columns.Contains("Parol"))
+                    dgvUsers.Columns["Parol"].Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка загрузки: " + ex.Message,
+                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // ── Добавить пользователя ─────────────────────────────────────────
+        private void BtnAdd_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtNewLogin.Text) ||
+                string.IsNullOrWhiteSpace(txtNewParol.Text))
+            {
+                MessageBox.Show("Введите логин и пароль.",
+                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var u = new User
+            {
+                Login = txtNewLogin.Text.Trim(),
+                Parol = txtNewParol.Text,
+                Rol   = cmbRol.SelectedItem?.ToString() ?? "Пользователь"
+            };
+
+            bool ok = DbHelper.Add(u);
+            if (!ok)
+            {
+                MessageBox.Show(
+                    $"Пользователь с логином «{u.Login}» уже существует.",
+                    "Логин занят",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            MessageBox.Show("Пользователь добавлен.",
+                "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            txtNewLogin.Clear();
+            txtNewParol.Clear();
+            LoadUsers();
+        }
+
+        // ── Снять блокировку ──────────────────────────────────────────────
+        private void BtnUnblock_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow?.DataBoundItem is not User sel)
+            {
+                MessageBox.Show("Выберите пользователя.",
+                    "Не выбран", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            DbHelper.Unblock(sel.Id);
+            MessageBox.Show($"Блокировка «{sel.Login}» снята.",
+                "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            LoadUsers();
+        }
+
+        // ── Сохранить роль ────────────────────────────────────────────────
+        private void BtnSaveRol_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow?.DataBoundItem is not User sel)
+            {
+                MessageBox.Show("Выберите пользователя.",
+                    "Не выбран", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            sel.Rol = cmbEditRol.SelectedItem?.ToString() ?? sel.Rol;
+            DbHelper.Update(sel);
+            MessageBox.Show("Изменения сохранены.",
+                "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            LoadUsers();
+        }
+
+        private void AdminForm_FormClosed(object sender, FormClosedEventArgs e)
+            => Application.Exit();
+    }
+}
+
+// ── UserForm (простая форма рабочего стола пользователя) ─────────────
+// Forms/UserForm.cs
+namespace HlebnyDom.Forms
+{
+    public partial class UserForm : Form
+    {
+        public UserForm(HlebnyDom.Models.User user)
+        {
+            InitializeComponent();
+            Text = $"Хлебный дом — Добро пожаловать, {user.Login}!";
+            MinimumSize = new System.Drawing.Size(500, 350);
+            // Добавьте нужный функционал
+        }
+        private void UserForm_FormClosed(object sender, FormClosedEventArgs e)
+            => Application.Exit();
+    }
+}</pre>
+
+    <div class="callout success">
+      <strong>Не забудьте:</strong> в <code>Program.cs</code> замените
+      <code>Application.Run(new Form1())</code> на
+      <code>Application.Run(new LoginForm())</code>
+    </div>
+  </div>
+
+  <!-- 6. Капча -->
+  <div id="tab-captcha" class="tab-pane">
+    <h2>Шаг 6. Как работает капча-пазл</h2>
+
+    <div class="callout info">
+      Капча встроена прямо в LoginForm — четыре кнопки (<code>Button</code>) с изображениями.
+      При первом клике кнопка <em>выделяется</em>, при втором клике — два фрагмента <em>меняются местами</em>.
+    </div>
+
+    <h3>Алгоритм проверки</h3>
+    <p>Каждому слоту (позиции 0–3) соответствует индекс «правильного» фрагмента.
+    Массив <code>_order</code> хранит, какой фрагмент сейчас стоит в каком слоте.
+    Если <code>_order[0]==0, _order[1]==1, _order[2]==2, _order[3]==3</code> — пазл собран.</p>
+
+    <h3>Расположение слотов</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Слот</th><th>Позиция (X, Y)</th><th>Правильный фрагмент</th><th>Изображение</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>(2, 2)</td><td>Фрагмент 0</td><td>1.png</td></tr>
+          <tr><td>1</td><td>(152, 2)</td><td>Фрагмент 1</td><td>2.png</td></tr>
+          <tr><td>2</td><td>(2, 152)</td><td>Фрагмент 2</td><td>3.png</td></tr>
+          <tr><td>3</td><td>(152, 152)</td><td>Фрагмент 3</td><td>4.png</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Что делать если изображений нет</h3>
+    <p>Если файлы <code>1.png–4.png</code> не копируются — создайте изображения с текстом прямо в коде:</p>
+    <pre>// Вместо загрузки из файла — цветные плашки с цифрами
+var bmp = new System.Drawing.Bitmap(148, 148);
+using var g = System.Drawing.Graphics.FromImage(bmp);
+g.Clear(System.Drawing.Color.FromArgb(
+    50 + i*50, 100, 200 - i*30));
+g.DrawString((i+1).ToString(),
+    new System.Drawing.Font("Arial", 48, System.Drawing.FontStyle.Bold),
+    System.Drawing.Brushes.White,
+    40, 40);
+_pieces[i].Image = bmp;</pre>
+  </div>
+
+  <div class="page-nav">
+    <a href="module3-solution.html">← Решение М3</a>
+    <a class="next" href="module5-solution.html">Решение М5 →</a>
+  </div>
+
+</div></main>
+<script src="js/nav.js"></script>
+<script>
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+</script>
+</body>
+</html>

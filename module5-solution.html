@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 5. Пример документации — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .doc-page{border:1px solid var(--border);border-radius:8px;padding:28px 32px;margin-bottom:24px;background:#fff}
+    .doc-title{text-align:center;font-size:18px;font-weight:700;margin-bottom:4px}
+    .doc-subtitle{text-align:center;font-size:14px;color:var(--text-secondary);margin-bottom:20px}
+    .doc-field{display:flex;gap:8px;margin-bottom:8px;font-size:14px}
+    .doc-field strong{min-width:200px;flex-shrink:0}
+    .doc-section{font-size:15px;font-weight:700;margin:20px 0 8px;border-bottom:1px solid var(--border);padding-bottom:4px}
+    .method-row td{vertical-align:top;font-size:13px}
+    .method-row td:first-child{font-family:monospace;color:var(--primary);white-space:nowrap}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right"><span class="header-badge">09.02.07 · ГИА · Базовый</span></div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main"><div class="content">
+
+  <div class="breadcrumb">
+    <a href="index.html">Главная</a> › <a href="module5.html">Модуль 5</a> › <span>Пример документации</span>
+  </div>
+  <div class="module-header">
+    <div class="module-num">5</div>
+    <div class="module-meta">
+      <h1>Пример проектной документации</h1>
+      <span class="time-badge">⏱ 20 минут</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Совет по времени:</strong> за 20 минут нереально написать полные ГОСТ-документы с нуля.
+    Используйте этот готовый шаблон — меняйте только выделенные части под своё задание.
+    Достаточно подготовить один документ из трёх (пояснительную записку).
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('pz')">Пояснительная записка</button>
+    <button class="tab-btn" onclick="switchTab('tz')">Техническое задание</button>
+    <button class="tab-btn" onclick="switchTab('rd')">Руководство пользователя</button>
+  </div>
+
+  <!-- Пояснительная записка -->
+  <div id="tab-pz" class="tab-pane active">
+    <div class="doc-page">
+      <div class="doc-title">ПОЯСНИТЕЛЬНАЯ ЗАПИСКА</div>
+      <div class="doc-subtitle">к программному продукту «Хлебный дом — Подсистема авторизации пользователей»<br>
+      ГОСТ 19.404–79</div>
+
+      <div class="doc-section">1. Общие сведения</div>
+      <div class="doc-field"><strong>Наименование программы:</strong> «Хлебный дом» — Подсистема авторизации пользователей</div>
+      <div class="doc-field"><strong>Обозначение:</strong> ХД.АВТ.01.2025</div>
+      <div class="doc-field"><strong>Разработчик:</strong> [Фамилия Имя Отчество]</div>
+      <div class="doc-field"><strong>Язык разработки:</strong> C# (.NET 6, Windows Forms)</div>
+      <div class="doc-field"><strong>СУБД:</strong> MySQL 8.0 (XAMPP, phpMyAdmin)</div>
+      <div class="doc-field"><strong>Дата разработки:</strong> май 2025 г.</div>
+
+      <div class="doc-section">2. Функциональное назначение</div>
+      <p>Программа предназначена для идентификации и аутентификации сотрудников
+      информационной системы ООО «Хлебный дом». Подсистема обеспечивает:</p>
+      <ul>
+        <li>проверку пары логин/пароль по данным базы данных;</li>
+        <li>защиту от автоматизированных атак с помощью интерактивной капчи-пазла;</li>
+        <li>автоматическую блокировку учётной записи после 3 неверных попыток входа;</li>
+        <li>разграничение функционала по ролям «Администратор» и «Пользователь»;</li>
+        <li>управление учётными записями администратором (добавление, изменение роли, снятие блокировки).</li>
+      </ul>
+
+      <div class="doc-section">3. Описание программы</div>
+      <p>Программа реализована в виде настольного приложения на платформе Windows Forms (.NET 6).
+      Для хранения данных используется реляционная СУБД MySQL. Взаимодействие с базой данных
+      осуществляется через библиотеку MySql.Data (ADO.NET).</p>
+
+      <p><strong>Файловая структура проекта:</strong></p>
+      <ul>
+        <li><code>Models/User.cs</code> — класс-сущность пользователя;</li>
+        <li><code>Helpers/HashHelper.cs</code> — хэширование паролей (SHA-256);</li>
+        <li><code>Helpers/DbHelper.cs</code> — методы работы с базой данных;</li>
+        <li><code>Forms/LoginForm.cs</code> — форма авторизации с капчей-пазлом;</li>
+        <li><code>Forms/AdminForm.cs</code> — панель управления пользователями;</li>
+        <li><code>Forms/UserForm.cs</code> — рабочий стол пользователя.</li>
+      </ul>
+
+      <div class="doc-section">4. Описание используемых классов и методов</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Метод</th><th>Класс</th><th>Параметры</th><th>Тип возврата</th><th>Описание</th></tr>
+          </thead>
+          <tbody class="method-row">
+            <tr><td>Hash(input)</td><td>HashHelper</td><td>string input</td><td>string</td><td>Возвращает SHA-256 хэш строки</td></tr>
+            <tr><td>GetUser(login)</td><td>DbHelper</td><td>string login</td><td>User?</td><td>Возвращает пользователя по логину или null</td></tr>
+            <tr><td>GetAll()</td><td>DbHelper</td><td>—</td><td>List&lt;User&gt;</td><td>Возвращает список всех пользователей</td></tr>
+            <tr><td>Add(user)</td><td>DbHelper</td><td>User user</td><td>bool</td><td>Добавляет пользователя; false — логин занят</td></tr>
+            <tr><td>Update(user)</td><td>DbHelper</td><td>User user</td><td>void</td><td>Сохраняет изменения роли и блокировки</td></tr>
+            <tr><td>IncAttempts(login)</td><td>DbHelper</td><td>string login</td><td>void</td><td>Увеличивает счётчик; при ≥3 — блокировка</td></tr>
+            <tr><td>ResetAttempts(id)</td><td>DbHelper</td><td>int id</td><td>void</td><td>Обнуляет счётчик при успешном входе</td></tr>
+            <tr><td>Unblock(id)</td><td>DbHelper</td><td>int id</td><td>void</td><td>Снимает блокировку и сбрасывает счётчик</td></tr>
+            <tr><td>IsSolved()</td><td>LoginForm</td><td>—</td><td>bool</td><td>Проверяет правильность сборки пазла</td></tr>
+            <tr><td>Shuffle()</td><td>LoginForm</td><td>—</td><td>void</td><td>Перемешивает фрагменты пазла</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-section">5. Используемые технические средства</div>
+      <ul>
+        <li>ОС: Windows 10/11 (64-разрядная)</li>
+        <li>ОЗУ: не менее 512 МБ</li>
+        <li>Среда выполнения: .NET 6.0 Runtime</li>
+        <li>СУБД: MySQL 8.0 (XAMPP)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Техническое задание -->
+  <div id="tab-tz" class="tab-pane">
+    <div class="doc-page">
+      <div class="doc-title">ТЕХНИЧЕСКОЕ ЗАДАНИЕ</div>
+      <div class="doc-subtitle">на разработку подсистемы авторизации ИС ООО «Хлебный дом»<br>
+      ГОСТ 19.201–78</div>
+
+      <div class="doc-section">1. Введение</div>
+      <p>Настоящее техническое задание распространяется на разработку подсистемы авторизации
+      для информационной системы ООО «Хлебный дом».</p>
+
+      <div class="doc-section">2. Назначение разработки</div>
+      <p>Подсистема предназначена для идентификации пользователей ИС и разграничения доступа
+      к её функционалу в зависимости от роли сотрудника.</p>
+
+      <div class="doc-section">3. Требования к программе</div>
+      <p><strong>3.1 Функциональные требования:</strong></p>
+      <ul>
+        <li>Форма авторизации с обязательными полями «Логин» и «Пароль».</li>
+        <li>Связка логин/пароль проверяется по таблице «Пользователи» СУБД MySQL.</li>
+        <li>Пароли хранятся в виде хэша SHA-256 — открытый текст не сохраняется.</li>
+        <li>На форме авторизации присутствует интерактивная капча-пазл из 4 фрагментов.</li>
+        <li>Вход без прохождения капчи невозможен.</li>
+        <li>При 3 неверных попытках ввода пароля или неверной сборке пазла учётная запись блокируется.</li>
+        <li>После успешного входа открывается форма, соответствующая роли.</li>
+        <li>Администратор: добавление пользователей (с проверкой уникальности логина), изменение роли, снятие блокировки.</li>
+      </ul>
+      <p><strong>3.2 Требования к надёжности:</strong></p>
+      <ul>
+        <li>Программа не должна аварийно завершаться при любых действиях пользователя.</li>
+        <li>Все исключения при работе с БД перехватываются и выводятся пользователю.</li>
+      </ul>
+      <p><strong>3.3 Требования к интерфейсу:</strong></p>
+      <ul>
+        <li>Заголовок окна авторизации: «Хлебный дом — Вход в систему».</li>
+        <li>Заголовок окна администратора: «Хлебный дом — Управление пользователями».</li>
+        <li>Минимальный размер окна авторизации: 420 × 560 пикселей.</li>
+        <li>Минимальный размер окна администратора: 700 × 500 пикселей.</li>
+        <li>Единый стиль всех форм, масштабируемая компоновка.</li>
+        <li>Сообщения об ошибках с иконкой типа (ошибка/предупреждение/информация).</li>
+      </ul>
+
+      <div class="doc-section">4. Стадии и этапы разработки</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Этап</th><th>Содержание работы</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Создание таблицы «Пользователи» в базе данных</td></tr>
+          <tr><td>2</td><td>Разработка вспомогательных классов (User, HashHelper, DbHelper)</td></tr>
+          <tr><td>3</td><td>Разработка формы авторизации с капчей</td></tr>
+          <tr><td>4</td><td>Разработка формы администратора</td></tr>
+          <tr><td>5</td><td>Тестирование и исправление ошибок</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- Руководство пользователя -->
+  <div id="tab-rd" class="tab-pane">
+    <div class="doc-page">
+      <div class="doc-title">РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ</div>
+      <div class="doc-subtitle">«Хлебный дом» — Подсистема авторизации<br>
+      ГОСТ 19.505–79</div>
+
+      <div class="doc-section">1. Назначение программы</div>
+      <p>Программа обеспечивает вход зарегистрированных сотрудников ООО «Хлебный дом»
+      в информационную систему предприятия.</p>
+
+      <div class="doc-section">2. Условия выполнения программы</div>
+      <ul>
+        <li>ОС: Windows 10 или Windows 11 (64-разрядная).</li>
+        <li>Установлена платформа .NET 6.0 Runtime.</li>
+        <li>Запущен сервер MySQL (XAMPP, служба MySQL в статусе «Running»).</li>
+      </ul>
+
+      <div class="doc-section">3. Выполнение программы</div>
+      <p><strong>3.1 Запуск</strong></p>
+      <p>Дважды щёлкните по файлу <code>HlebnyDom.exe</code>. Откроется окно
+      <em>«Хлебный дом — Вход в систему»</em>.</p>
+
+      <p><strong>3.2 Прохождение капчи</strong></p>
+      <ol>
+        <li>В области пазла отображаются 4 перемешанных фрагмента изображения.</li>
+        <li>Нажмите на один фрагмент — он выделится синей рамкой.</li>
+        <li>Нажмите на второй фрагмент — они поменяются местами.</li>
+        <li>Повторяйте, пока не соберёте изображение. Под пазлом появится надпись <em>«✓ Пазл собран верно!»</em></li>
+      </ol>
+
+      <p><strong>3.3 Вход в систему</strong></p>
+      <ol>
+        <li>Введите <strong>Логин</strong> и <strong>Пароль</strong>.</li>
+        <li>Нажмите кнопку <strong>«Войти»</strong>.</li>
+        <li>При успешном входе: появится сообщение «Вы успешно авторизовались» и откроется рабочий стол.</li>
+      </ol>
+
+      <div class="doc-section">4. Сообщения пользователю</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Сообщение</th><th>Причина</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>«Поля «Логин» и «Пароль» обязательны»</td>
+            <td>Пустое поле</td>
+            <td>Заполните оба поля</td>
+          </tr>
+          <tr>
+            <td>«Сначала соберите пазл»</td>
+            <td>Капча не пройдена</td>
+            <td>Соберите изображение из фрагментов</td>
+          </tr>
+          <tr>
+            <td>«Вы ввели неверный логин или пароль...»</td>
+            <td>Неверные данные</td>
+            <td>Проверьте логин/пароль; убедитесь, что Caps Lock выключен</td>
+          </tr>
+          <tr>
+            <td>«Вы заблокированы. Обратитесь к администратору»</td>
+            <td>3 неверные попытки</td>
+            <td>Обратитесь к администратору</td>
+          </tr>
+          <tr>
+            <td>«Ошибка подключения к базе данных»</td>
+            <td>MySQL не запущен</td>
+            <td>Запустите XAMPP и стартуйте службу MySQL</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="doc-section">5. Работа администратора</div>
+      <p><strong>Добавление пользователя:</strong>
+      введите логин и пароль → выберите роль → нажмите «Добавить».</p>
+      <p><strong>Изменение роли:</strong>
+      выберите пользователя в таблице → выберите новую роль → нажмите «Сохранить роль».</p>
+      <p><strong>Снятие блокировки:</strong>
+      выберите заблокированного пользователя → нажмите «Снять блокировку».</p>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="module4-solution.html">← Решение М4</a>
+    <a class="next" href="index.html">На главную →</a>
+  </div>
+
+</div></main>
+<script src="js/nav.js"></script>
+<script>
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+</script>
+</body>
+</html>

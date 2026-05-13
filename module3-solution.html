@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 3. Пример решения — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .step{display:flex;gap:16px;margin-bottom:24px}
+    .step-num{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+    .step-body{flex:1}.step-body h3{margin-top:0}
+    .formula{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:8px;padding:14px 18px;font-size:15px;font-family:monospace;margin:12px 0}
+    .hl{background:#FFF9C4;padding:1px 4px;border-radius:3px}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right"><span class="header-badge">09.02.07 · ГИА · Базовый</span></div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main"><div class="content">
+
+  <div class="breadcrumb">
+    <a href="index.html">Главная</a> › <a href="module3.html">Модуль 3</a> › <span>Пример решения</span>
+  </div>
+
+  <div class="module-header">
+    <div class="module-num">3</div>
+    <div class="module-meta">
+      <h1>Пример решения: SQL-запрос</h1>
+      <span class="time-badge">⏱ 20 минут</span>
+    </div>
+  </div>
+
+  <h2>Что нужно посчитать?</h2>
+  <p>Нужно узнать, сколько <em>реально стоит</em> заказ покупателя. Цена продукта считается не из прайс-листа, а как <strong>сумма стоимостей всех материалов</strong>, из которых он сделан.</p>
+
+  <div class="formula">
+    себестоимость 1 изделия = Σ (норма_расхода × цена_материала)<br><br>
+    стоимость позиции заказа = количество_в_заказе × себестоимость<br><br>
+    ПОЛНАЯ СТОИМОСТЬ ЗАКАЗА = Σ стоимостей всех позиций
+  </div>
+
+  <h2>Пример расчёта вручную (для понимания)</h2>
+  <p>Возьмём одну позицию заказа — <strong>Хлеб белый пшеничный 500г., 50 шт.</strong></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Материал</th><th>Норма расхода</th><th>Цена</th><th>Итого</th></tr></thead>
+      <tbody>
+        <tr><td>Мука пшеничная в/с</td><td>0,55 кг</td><td>42,00</td><td>0,55 × 42 = 23,10</td></tr>
+        <tr><td>Дрожжи сухие</td><td>0,005 кг</td><td>380,00</td><td>0,005 × 380 = 1,90</td></tr>
+        <tr><td>Соль пищевая</td><td>0,01 кг</td><td>18,00</td><td>0,01 × 18 = 0,18</td></tr>
+        <tr><td>Масло подсолнечное</td><td>0,02 л</td><td>95,00</td><td>0,02 × 95 = 1,90</td></tr>
+        <tr><td>Упаковка хлебная</td><td>1 шт</td><td>3,50</td><td>1 × 3,5 = 3,50</td></tr>
+        <tr style="font-weight:700"><td colspan="3">Себестоимость 1 буханки</td><td>30,58 руб.</td></tr>
+        <tr style="font-weight:700;background:#E3F2FD"><td colspan="3">Стоимость позиции (50 шт.)</td><td>50 × 30,58 = 1 529,00 руб.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Строим SQL-запрос шаг за шагом</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h3>Начинаем с главной таблицы — заказов</h3>
+      <pre>SELECT *
+FROM zakazy z;</pre>
+      <p>Это даст нам список всех заказов. Нам нужен номер заказа, дата и заказчик.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h3>Присоединяем заказчика</h3>
+      <pre>SELECT z.nomer, z.data_zakaza, zak.naimenovanie AS zakazchik
+FROM zakazy z
+JOIN zakazchiki zak ON zak.id = z.zakazchik_id;</pre>
+      <p><code>JOIN</code> — это «соединить две таблицы». <code>ON</code> — условие соединения (по какому полю).<br>
+      <code>zakazchik_id</code> в <code>zakazy</code> → совпадает с <code>id</code> в <code>zakazchiki</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h3>Добавляем позиции заказа и продукцию</h3>
+      <pre>SELECT z.nomer, zak.naimenovanie AS zakazchik,
+       p.naimenovanie AS produkt, sz.kolichestvo
+FROM zakazy z
+JOIN zakazchiki     zak ON zak.id             = z.zakazchik_id
+JOIN sostav_zakaza  sz  ON sz.zakaz_id        = z.id
+JOIN produktsiya    p   ON p.id               = sz.produktsiya_id;</pre>
+      <p>Теперь у каждой строки есть название продукта и количество в заказе.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h3>Присоединяем спецификацию и состав (нормы расхода)</h3>
+      <pre>SELECT ...
+FROM zakazy z
+JOIN zakazchiki            zak ON zak.id                    = z.zakazchik_id
+JOIN sostav_zakaza         sz  ON sz.zakaz_id               = z.id
+JOIN produktsiya           p   ON p.id                      = sz.produktsiya_id
+JOIN spetsifikatsii        sp  ON sp.produktsiya_id         = p.id
+JOIN sostav_spetsifikatsii ss  ON ss.spetsifikatsiya_id     = sp.id
+JOIN materialy             m   ON m.id                      = ss.material_id;</pre>
+      <p>Теперь к каждой позиции заказа присоединены все материалы спецификации с нормами расхода и ценами.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h3>Считаем себестоимость и добавляем GROUP BY</h3>
+      <p>Для одной позиции заказа — несколько строк (по числу материалов). Нам нужно их сложить → используем <code>SUM</code> и <code>GROUP BY</code>.</p>
+      <pre>SELECT
+    z.nomer                                             AS nomer_zakaza,
+    z.data_zakaza,
+    zak.naimenovanie                                    AS zakazchik,
+    p.naimenovanie                                      AS produkt,
+    sz.kolichestvo,
+    ROUND(SUM(ss.norma_rashoda * m.tsena), 2)           AS sebestoimost,
+    ROUND(sz.kolichestvo * SUM(ss.norma_rashoda * m.tsena), 2) AS stoimost
+FROM zakazy               z
+JOIN zakazchiki           zak ON zak.id                    = z.zakazchik_id
+JOIN sostav_zakaza        sz  ON sz.zakaz_id               = z.id
+JOIN produktsiya          p   ON p.id                      = sz.produktsiya_id
+JOIN spetsifikatsii       sp  ON sp.produktsiya_id         = p.id
+JOIN sostav_spetsifikatsii ss ON ss.spetsifikatsiya_id     = sp.id
+JOIN materialy            m   ON m.id                      = ss.material_id
+GROUP BY
+    z.id, z.nomer, z.data_zakaza,
+    zak.naimenovanie,
+    p.id, p.naimenovanie,
+    sz.kolichestvo
+ORDER BY z.id, p.id;</pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <h3>Итоговая сумма по всему заказу</h3>
+      <p>Оборачиваем в подзапрос и суммируем:</p>
+      <pre>SELECT
+    nomer_zakaza,
+    zakazchik,
+    SUM(stoimost) AS polnaya_stoimost_zakaza
+FROM (
+    -- вставьте сюда запрос из шага 5
+    SELECT
+        z.nomer     AS nomer_zakaza,
+        zak.naimenovanie AS zakazchik,
+        ROUND(sz.kolichestvo * SUM(ss.norma_rashoda * m.tsena), 2) AS stoimost
+    FROM zakazy z
+    JOIN zakazchiki           zak ON zak.id                = z.zakazchik_id
+    JOIN sostav_zakaza        sz  ON sz.zakaz_id           = z.id
+    JOIN produktsiya          p   ON p.id                  = sz.produktsiya_id
+    JOIN spetsifikatsii       sp  ON sp.produktsiya_id     = p.id
+    JOIN sostav_spetsifikatsii ss ON ss.spetsifikatsiya_id = sp.id
+    JOIN materialy            m   ON m.id                  = ss.material_id
+    GROUP BY z.id, z.nomer, zak.naimenovanie, p.id, sz.kolichestvo
+) AS pozitsii
+GROUP BY nomer_zakaza, zakazchik;</pre>
+    </div>
+  </div>
+
+  <h2>Ожидаемый результат</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>nomer_zakaza</th><th>zakazchik</th><th>produkt</th><th>kolichestvo</th><th>sebestoimost</th><th>stoimost</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>ООО «Продукты плюс»</td><td>Хлеб белый пшеничный 500г.</td><td>50</td><td>30,58</td><td>1 529,00</td></tr>
+        <tr><td>1</td><td>ООО «Продукты плюс»</td><td>Батон нарезной 400г.</td><td>30</td><td>23,10</td><td>693,00</td></tr>
+        <tr><td>1</td><td>ООО «Продукты плюс»</td><td>Булочка с изюмом 100г.</td><td>40</td><td>12,02</td><td>480,80</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout success"><strong>Полная стоимость заказа: 2 702,80 руб.</strong></div>
+
+  <h2>Как сохранить запрос в phpMyAdmin</h2>
+  <ol>
+    <li>Введите запрос в поле SQL и выполните его.</li>
+    <li>После получения результата нажмите <strong>«Bookmark this SQL query»</strong> (или «Сохранить запрос»).</li>
+    <li>Дайте имя: <code>stoimost_zakaza</code>.</li>
+  </ol>
+
+  <div class="page-nav">
+    <a href="module2-solution.html">← Решение М2</a>
+    <a class="next" href="module4-solution.html">Решение М4 →</a>
+  </div>
+
+</div></main>
+<script src="js/nav.js"></script>
+</body>
+</html>

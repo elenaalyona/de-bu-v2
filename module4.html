@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 4. Разработка ИС — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle" aria-label="Меню">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right">
+    <span class="header-badge">09.02.07 · ГИА · Базовый</span>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="content">
+
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a> › <span>Модуль 4</span>
+    </div>
+
+    <div class="module-header">
+      <div class="module-num">4</div>
+      <div class="module-meta">
+        <h1>Разработка информационной системы</h1>
+        <span class="time-badge">⏱ 60 минут</span>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-widget" id="timerWidget" data-seconds="3600" data-label="Модуль 4 · 60 минут">
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" viewBox="0 0 120 120" width="120" height="120">
+          <circle class="t-ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="t-ring-fill" id="tRingFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-time" id="tDisplay">60:00</div>
+          <div class="timer-sub" id="tSub">готов</div>
+        </div>
+      </div>
+      <div class="timer-right">
+        <div class="timer-module-label" id="tLabel"></div>
+        <div class="timer-progress-wrap">
+          <div class="timer-progress-fill" id="tProgressFill"></div>
+        </div>
+        <div class="timer-btn-row">
+          <button class="tbtn tbtn-start" id="tBtnStart">▶ Старт</button>
+          <button class="tbtn tbtn-pause" id="tBtnPause" disabled>⏸ Пауза</button>
+          <button class="tbtn tbtn-reset" id="tBtnReset">↺ Сброс</button>
+        </div>
+        <div id="tBanner" class="timer-banner"></div>
+        <div class="timer-milestones">
+          <span class="milestone" id="ms50">50% — 30:00</span>
+          <span class="milestone" id="ms25">25% — 15:00</span>
+          <span class="milestone" id="ms0">Финиш</span>
+        </div>
+      </div>
+    </div>
+    <div class="timer-float" id="timerFloat">
+      <div class="tf-time" id="tfDisplay">60:00</div>
+      <button class="tf-btn" id="tfBtn">▶</button>
+    </div>
+
+    <div class="dl-bar">
+      <div class="dl-bar-title">Приложения к Модулю 4 — скачать файлы</div>
+      <div class="dl-files">
+        <a class="dl-btn" href="files/m4/1.png" download="1.png">
+          <span class="dl-icon">🖼</span> Фрагмент пазла 1 <span class="dl-ext">PNG</span>
+        </a>
+        <a class="dl-btn" href="files/m4/2.png" download="2.png">
+          <span class="dl-icon">🖼</span> Фрагмент пазла 2 <span class="dl-ext">PNG</span>
+        </a>
+        <a class="dl-btn" href="files/m4/3.png" download="3.png">
+          <span class="dl-icon">🖼</span> Фрагмент пазла 3 <span class="dl-ext">PNG</span>
+        </a>
+        <a class="dl-btn" href="files/m4/4.png" download="4.png">
+          <span class="dl-icon">🖼</span> Фрагмент пазла 4 <span class="dl-ext">PNG</span>
+        </a>
+        <a class="dl-btn" href="files/m4/Trebovaniya-k-razrabotke.html" download="Требования к разработке.html" target="_blank">
+          <span class="dl-icon">📋</span> Требования к разработке <span class="dl-ext">HTML</span>
+        </a>
+      </div>
+    </div>
+
+    <h2>Таблица «Пользователи»</h2>
+    <p>Для выполнения задания рекомендуется создать в базе данных таблицу <strong>«Пользователи»</strong>.
+    Если такая таблица уже существует, необходимо внести изменения для реализации дальнейшего функционала.</p>
+
+    <pre>CREATE TABLE polzovateli (
+    id          INT          PRIMARY KEY AUTO_INCREMENT,
+    login       VARCHAR(100) NOT NULL UNIQUE,
+    parol       VARCHAR(255) NOT NULL,   -- рекомендуется хранить хэш
+    rol         ENUM('Администратор', 'Пользователь') NOT NULL DEFAULT 'Пользователь',
+    zablokirovan BOOLEAN     NOT NULL DEFAULT FALSE,
+    popytki     INT          NOT NULL DEFAULT 0  -- счётчик неверных попыток
+);</pre>
+
+    <h2>Форма авторизации</h2>
+    <p>Разработайте форму авторизации зарегистрированных пользователей с ролями
+    <strong>«Администратор»</strong> и <strong>«Пользователь»</strong>.</p>
+
+    <h3>Требования к форме</h3>
+    <ul>
+      <li>Текстовое поле <strong>«Логин»</strong> — обязательное для заполнения.</li>
+      <li>Поле <strong>«Пароль»</strong> (скрытый ввод) — обязательное для заполнения.</li>
+      <li>Кнопка <strong>«Войти»</strong>.</li>
+      <li>Интерактивная капча-пазл (см. ниже).</li>
+    </ul>
+
+    <h3>Сообщения системы</h3>
+    <p>При неверно введённых данных:</p>
+    <blockquote>Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные</blockquote>
+
+    <p>После успешной авторизации:</p>
+    <blockquote>Вы успешно авторизовались</blockquote>
+
+    <p>При попытке входа заблокированного пользователя:</p>
+    <blockquote>Вы заблокированы. Обратитесь к администратору</blockquote>
+
+    <h2>Интерактивная капча-пазл</h2>
+    <p>На страницу авторизации добавьте интерактивную капчу, в которой пользователю необходимо
+    собрать исходное изображение из фрагментов.</p>
+    <ul>
+      <li>Метод сборки изображения — произвольный (drag-and-drop, выбор позиции и т.п.).</li>
+      <li>После сборки система проверяет правильность расположения фрагментов.</li>
+      <li>Если пазл собран верно — пользователь проходит проверку и может авторизоваться.</li>
+    </ul>
+
+    <h3>Изображения для капчи</h3>
+    <p>В приложении предоставлены <strong>4 фрагмента</strong> (1.png, 2.png, 3.png, 4.png), которые в совокупности составляют одно изображение. Расположите их в форме 2×2 или 1×4 — на ваше усмотрение.</p>
+
+    <h2>Блокировка учётной записи</h2>
+    <div class="callout">
+      Если <strong>3 раза подряд</strong> пазл собран неверно или пароль введён неверно —
+      учётная запись <strong>блокируется</strong>. При последующих попытках входа отображается
+      сообщение о блокировке.
+    </div>
+    <p>Счётчик попыток сбрасывается при успешном входе.</p>
+
+    <h2>Рабочий стол Администратора</h2>
+    <p>После авторизации пользователя с ролью <strong>«Администратор»</strong> должна открываться
+    панель управления пользователями со следующим функционалом:</p>
+    <ul>
+      <li><strong>Добавление</strong> нового пользователя (с проверкой уникальности логина).</li>
+      <li><strong>Изменение</strong> данных текущих пользователей.</li>
+      <li><strong>Снятие блокировки</strong> с учётной записи.</li>
+    </ul>
+    <p>При добавлении: если пользователь с указанным логином уже существует, выводится соответствующее сообщение.</p>
+
+    <h2>Требования к графическому интерфейсу</h2>
+    <p>Разработайте интерфейс в соответствии с документом <code>Требования к разработке.pdf</code>:</p>
+    <ul>
+      <li>Название приложения должно включать название компании-заказчика (<em>«Хлебный дом»</em>).</li>
+      <li>Каждая сущность — отдельный класс; файловая структура отражает логику приложения.</li>
+      <li>Единый согласованный стиль; масштабируемая компоновка; ограничение минимального размера окна.</li>
+      <li>Соответствующие заголовки на каждом окне (не <code>Form1</code>, не <code>MainWindow</code>).</li>
+      <li>Именование элементов управления — не <code>button3</code>, не <code>label1</code>.</li>
+      <li>Сообщения об ошибках с иконкой соответствующего типа (ошибка / предупреждение / информация).</li>
+      <li>Не более одной команды в строке кода.</li>
+    </ul>
+
+    <h2>Пример логики авторизации (C#)</h2>
+    <pre>private void BtnVoyti_Click(object sender, EventArgs e)
+{
+    if (string.IsNullOrWhiteSpace(txtLogin.Text) ||
+        string.IsNullOrWhiteSpace(txtParol.Text))
+    {
+        MessageBox.Show(
+            "Поля «Логин» и «Пароль» обязательны для заполнения.",
+            "Ошибка ввода",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning);
+        return;
+    }
+
+    if (!captchaIsSolved)
+    {
+        MessageBox.Show("Сначала соберите пазл.", "Капча",
+            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        return;
+    }
+
+    var user = DbHelper.GetUser(txtLogin.Text);
+
+    if (user == null || user.Parol != HashHelper.Hash(txtParol.Text))
+    {
+        IncrementAttempts(txtLogin.Text);
+        MessageBox.Show(
+            "Вы ввели неверный логин или пароль. " +
+            "Пожалуйста проверьте ещё раз введенные данные.",
+            "Ошибка авторизации",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error);
+        return;
+    }
+
+    if (user.Zablokirovan)
+    {
+        MessageBox.Show(
+            "Вы заблокированы. Обратитесь к администратору.",
+            "Доступ запрещён",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error);
+        return;
+    }
+
+    ResetAttempts(user.Id);
+    MessageBox.Show("Вы успешно авторизовались.", "Успех",
+        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+    if (user.Rol == "Администратор")
+        new AdminForm(user).Show();
+    else
+        new UserForm(user).Show();
+
+    this.Hide();
+}</pre>
+
+    <div class="callout info" style="margin-top:28px">
+      <strong>📋 Критерии оценивания — Модуль 4 (19 баллов)</strong><br>
+      <span style="font-size:12px;opacity:.8">Таблица 7 КОД: «Разработка модулей ИС» (10) + «Подсистемы безопасности» (8) + «Использование современных средств» ч. (1)</span>
+      <ul style="margin:8px 0 0">
+        <li>Форма авторизации с полями Логин, Пароль, кнопкой «Войти» — <strong>1 б.</strong></li>
+        <li>Проверка обязательности полей — <strong>1 б.</strong></li>
+        <li>Точный текст сообщения при неверных данных — <strong>1 б.</strong></li>
+        <li>Точный текст сообщения «Вы успешно авторизовались» — <strong>1 б.</strong></li>
+        <li>Проверка пары логин/пароль через БД + SHA-256 — <strong>2 б.</strong></li>
+        <li>Рабочий стол Администратора с разграничением по ролям — <strong>2 б.</strong></li>
+        <li>Добавление пользователей + запись в БД — <strong>1 б.</strong></li>
+        <li>Проверка уникальности логина при добавлении — <strong>1 б.</strong></li>
+        <li>Изменение данных пользователей + сохранение в БД — <strong>1 б.</strong></li>
+        <li>Капча из 4 фрагментов с механизмом сборки — <strong>2 б.</strong></li>
+        <li>Проверка правильности пазла с обратной связью — <strong>2 б.</strong></li>
+        <li>Вход заблокирован при неверной сборке пазла — <strong>1 б.</strong></li>
+        <li>Блокировка аккаунта после 3 неверных попыток (в БД) — <strong>2 б.</strong></li>
+        <li>Точный текст «Вы заблокированы. Обратитесь к администратору» — <strong>1 б.</strong></li>
+        <li>Снятие блокировки в административной панели — <strong>1 б.</strong></li>
+        <li>GUI соответствует требованиям к разработке — <strong>1 б.</strong></li>
+      </ul>
+      <p style="margin:8px 0 0"><a href="criteria.html">→ Полные критерии с подкритериями (49 пунктов)</a></p>
+    </div>
+
+    <div class="page-nav">
+      <a href="module3.html">← Модуль 3</a>
+      <a class="next" href="module5.html">Модуль 5 →</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/nav.js"></script>
+<script src="js/timer.js"></script>
+</body>
+</html>

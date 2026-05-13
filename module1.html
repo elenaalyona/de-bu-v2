@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 1. ER-диаграмма — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle" aria-label="Меню">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right">
+    <span class="header-badge">09.02.07 · ГИА · Базовый</span>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="content">
+
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a> › <span>Модуль 1</span>
+    </div>
+
+    <div class="module-header">
+      <div class="module-num">1</div>
+      <div class="module-meta">
+        <h1>Проектирование ER-диаграммы</h1>
+        <span class="time-badge">⏱ 20 минут</span>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-widget" id="timerWidget" data-seconds="1200" data-label="Модуль 1 · 20 минут">
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" viewBox="0 0 120 120" width="120" height="120">
+          <circle class="t-ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="t-ring-fill" id="tRingFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-time" id="tDisplay">20:00</div>
+          <div class="timer-sub" id="tSub">готов</div>
+        </div>
+      </div>
+      <div class="timer-right">
+        <div class="timer-module-label" id="tLabel"></div>
+        <div class="timer-progress-wrap">
+          <div class="timer-progress-fill" id="tProgressFill"></div>
+        </div>
+        <div class="timer-btn-row">
+          <button class="tbtn tbtn-start" id="tBtnStart">▶ Старт</button>
+          <button class="tbtn tbtn-pause" id="tBtnPause" disabled>⏸ Пауза</button>
+          <button class="tbtn tbtn-reset" id="tBtnReset">↺ Сброс</button>
+        </div>
+        <div id="tBanner" class="timer-banner"></div>
+        <div class="timer-milestones">
+          <span class="milestone" id="ms50">50% — 10:00</span>
+          <span class="milestone" id="ms25">25% — 05:00</span>
+          <span class="milestone" id="ms0">Финиш</span>
+        </div>
+      </div>
+    </div>
+    <div class="timer-float" id="timerFloat">
+      <div class="tf-time" id="tfDisplay">20:00</div>
+      <button class="tf-btn" id="tfBtn">▶</button>
+    </div>
+
+    <div class="dl-bar">
+      <div class="dl-bar-title">Приложения к Модулю 1 — скачать файлы</div>
+      <div class="dl-files">
+        <a class="dl-btn" href="files/m1/zakaz-pokupatelya.csv" download="Заказ покупателя.csv">
+          <span class="dl-icon">📄</span> Заказ покупателя <span class="dl-ext">CSV</span>
+        </a>
+        <a class="dl-btn" href="files/m1/proizvodstvo.csv" download="Производство.csv">
+          <span class="dl-icon">📄</span> Производство <span class="dl-ext">CSV</span>
+        </a>
+        <a class="dl-btn" href="files/m1/raschet-stoimosti.csv" download="Расчет стоимости продукции.csv">
+          <span class="dl-icon">📄</span> Расчет стоимости продукции <span class="dl-ext">CSV</span>
+        </a>
+        <a class="dl-btn" href="files/m1/tseny.csv" download="Цены.csv">
+          <span class="dl-icon">📄</span> Цены <span class="dl-ext">CSV</span>
+        </a>
+        <a class="dl-btn dl-json" href="files/m1/zakazchiki.json" download="Заказчики.json">
+          <span class="dl-icon">🗂</span> Заказчики <span class="dl-ext">JSON</span>
+        </a>
+      </div>
+    </div>
+
+    <h2>Задание</h2>
+    <p>На основании документов, представленных заказчиком, необходимо спроектировать
+    ER-диаграмму для информационной системы. Предприятие производит хлебобулочные изделия
+    согласно установленным спецификациям и реализует готовую продукцию заказчикам.
+    Каждое изделие имеет свою цену, зависящую от стоимости материалов.</p>
+
+    <p>Обязательна 3 нормальная форма с обеспечением ссылочной целостности.
+    При разработке диаграммы обратите внимание на согласованную осмысленную схему именования,
+    создайте необходимые первичные и внешние ключи.</p>
+
+    <p>ER-диаграмма должна быть представлена в формате <code>.pdf</code> и содержать
+    таблицы, связи между ними, атрибуты и ключи (типами данных на данном этапе можно пренебречь).</p>
+
+    <h2>Исходные данные</h2>
+
+    <h3>Заказ покупателя № 1 от 12.05.2025</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+        <tbody>
+          <tr><td>Исполнитель</td><td>ООО «Хлебный дом»</td></tr>
+          <tr><td>Заказчик</td><td>ООО «Продукты плюс»</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Продукция</th><th>Кол-во</th><th>Ед. изм.</th><th>Цена</th><th>Сумма</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Хлеб белый пшеничный 500г.</td><td>50</td><td>шт</td><td>35,00</td><td>1 750,00</td></tr>
+          <tr><td>2</td><td>Батон нарезной 400г.</td><td>30</td><td>шт</td><td>38,00</td><td>1 140,00</td></tr>
+          <tr><td>3</td><td>Булочка с изюмом 100г.</td><td>40</td><td>шт</td><td>22,00</td><td>880,00</td></tr>
+          <tr style="font-weight:700"><td colspan="5">Итого:</td><td>3 770,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Производство № 1 от 12.05.2025</h3>
+    <p><strong>Продукция:</strong> Хлеб белый пшеничный 500г. &nbsp;|&nbsp; <strong>Код:</strong> ХД-00000001 &nbsp;|&nbsp; <strong>Кол-во:</strong> 10 шт</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Материал</th><th>Код</th><th>Кол-во</th><th>Ед. изм.</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Мука пшеничная в/с</td><td>ХД-00000010</td><td>5,5</td><td>кг</td></tr>
+          <tr><td>2</td><td>Дрожжи сухие</td><td>ХД-00000011</td><td>0,05</td><td>кг</td></tr>
+          <tr><td>3</td><td>Соль пищевая</td><td>ХД-00000012</td><td>0,10</td><td>кг</td></tr>
+          <tr><td>4</td><td>Масло подсолнечное</td><td>ХД-00000013</td><td>0,20</td><td>л</td></tr>
+          <tr><td>5</td><td>Упаковка хлебная</td><td>ХД-00000014</td><td>10</td><td>шт</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Спецификация «Основной белый хлеб»</h3>
+    <p><strong>Продукт:</strong> Хлеб белый пшеничный 500г. &nbsp;|&nbsp; <strong>Количество:</strong> 1 шт. &nbsp;|&nbsp; <strong>Производитель:</strong> ООО «Хлебный дом»</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Материал</th><th>Ед. изм.</th><th>Норма расхода</th></tr></thead>
+        <tbody>
+          <tr><td>Мука пшеничная в/с</td><td>кг</td><td>0,550</td></tr>
+          <tr><td>Дрожжи сухие</td><td>кг</td><td>0,005</td></tr>
+          <tr><td>Соль пищевая</td><td>кг</td><td>0,010</td></tr>
+          <tr><td>Масло подсолнечное</td><td>л</td><td>0,020</td></tr>
+          <tr><td>Упаковка хлебная</td><td>шт</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Расчёт стоимости продукции</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Материал</th><th>Ед. изм.</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+        <tbody>
+          <tr><td>Мука пшеничная в/с</td><td>кг</td><td>0,550</td><td>42,00</td><td>23,10</td></tr>
+          <tr><td>Дрожжи сухие</td><td>кг</td><td>0,005</td><td>380,00</td><td>1,90</td></tr>
+          <tr><td>Соль пищевая</td><td>кг</td><td>0,010</td><td>18,00</td><td>0,18</td></tr>
+          <tr><td>Масло подсолнечное</td><td>л</td><td>0,020</td><td>95,00</td><td>1,90</td></tr>
+          <tr><td>Упаковка хлебная</td><td>шт</td><td>1</td><td>3,50</td><td>3,50</td></tr>
+          <tr style="font-weight:700"><td colspan="4">Итого:</td><td>30,58</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Прайс-лист</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Продукция / Материал</th><th>Цена, руб.</th></tr></thead>
+        <tbody>
+          <tr><td>Хлеб белый пшеничный 500г.</td><td>35,00</td></tr>
+          <tr><td>Батон нарезной 400г.</td><td>38,00</td></tr>
+          <tr><td>Булочка с изюмом 100г.</td><td>22,00</td></tr>
+          <tr><td>Пирог яблочный 300г.</td><td>65,00</td></tr>
+          <tr><td>Мука пшеничная в/с</td><td>42,00</td></tr>
+          <tr><td>Дрожжи сухие</td><td>380,00</td></tr>
+          <tr><td>Соль пищевая</td><td>18,00</td></tr>
+          <tr><td>Масло подсолнечное</td><td>95,00</td></tr>
+          <tr><td>Изюм</td><td>350,00</td></tr>
+          <tr><td>Упаковка хлебная</td><td>3,50</td></tr>
+          <tr><td>Упаковка для булочек</td><td>2,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Предполагаемая структура ER-диаграммы</h2>
+    <div class="callout success">
+      <strong>Подсказка:</strong> Из документов вырисовываются минимум 7 сущностей. Обязательно соблюдайте 3НФ — связи M:N реализуются через таблицы-посредники.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Сущность</th><th>PK</th><th>Ключевые атрибуты</th><th>FK</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Заказчики</strong></td><td>id</td><td>наименование, инн, адрес, телефон, является_поставщиком, является_покупателем</td><td>—</td></tr>
+          <tr><td><strong>Продукция</strong></td><td>id</td><td>наименование, ед_изм, цена</td><td>—</td></tr>
+          <tr><td><strong>Материалы</strong></td><td>id</td><td>наименование, ед_изм, цена</td><td>—</td></tr>
+          <tr><td><strong>Спецификации</strong></td><td>id</td><td>наименование</td><td>продукция_id</td></tr>
+          <tr><td><strong>Состав_спецификации</strong></td><td>id</td><td>норма_расхода</td><td>спецификация_id, материал_id</td></tr>
+          <tr><td><strong>Заказы</strong></td><td>id</td><td>номер, дата</td><td>заказчик_id</td></tr>
+          <tr><td><strong>Состав_заказа</strong></td><td>id</td><td>количество, цена</td><td>заказ_id, продукция_id</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info" style="margin-top:28px">
+      <strong>📋 Критерии оценивания — Модуль 1 (8 баллов)</strong><br>
+      <span style="font-size:12px;opacity:.8">Таблица 7 КОД: «Сбор исходных данных» (6 б.) + «Использование современных средств» (2 б.)</span>
+      <ul style="margin:8px 0 0">
+        <li>Из документов «Заказ покупателя» и «Спецификация» верно выделены сущности — <strong>2 б.</strong></li>
+        <li>Выделены промежуточные таблицы для связей M:N (Состав_заказа, Состав_спецификации) — <strong>1 б.</strong></li>
+        <li>PK обозначен в каждой из 7 таблиц — <strong>1 б.</strong></li>
+        <li>Все 6 FK расставлены корректно — <strong>1 б.</strong></li>
+        <li>Диаграмма соответствует 3НФ (нет транзитивных зависимостей) — <strong>1 б.</strong></li>
+        <li>Именование таблиц и атрибутов согласованное и осмысленное — <strong>1 б.</strong></li>
+        <li>Использован специализированный инструмент + экспорт в PDF — <strong>1 б.</strong></li>
+      </ul>
+      <p style="margin:8px 0 0"><a href="criteria.html">→ Полные критерии с подкритериями (49 пунктов)</a></p>
+    </div>
+
+    <div class="page-nav">
+      <a href="index.html">← На главную</a>
+      <a class="next" href="module2.html">Модуль 2 →</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/nav.js"></script>
+<script src="js/timer.js"></script>
+</body>
+</html>

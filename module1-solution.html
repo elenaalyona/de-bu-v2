@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 1. Пример решения — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .step { counter-increment: step; display:flex; gap:16px; margin-bottom:24px; }
+    .step-num {
+      flex-shrink:0; width:36px; height:36px; border-radius:50%;
+      background:var(--primary); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:16px;
+    }
+    .step-body { flex:1; }
+    .step-body h3 { margin-top:0; }
+    .doc-box {
+      border:2px solid var(--border); border-radius:8px;
+      padding:14px 18px; margin-bottom:12px; background:#FAFAFA;
+    }
+    .doc-box strong { color:var(--primary); }
+    .arrow { text-align:center; font-size:22px; color:var(--primary); margin:4px 0; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right"><span class="header-badge">09.02.07 · ГИА · Базовый</span></div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main"><div class="content">
+
+  <div class="breadcrumb">
+    <a href="index.html">Главная</a> › <a href="module1.html">Модуль 1</a> › <span>Пример решения</span>
+  </div>
+
+  <div class="module-header">
+    <div class="module-num">1</div>
+    <div class="module-meta">
+      <h1>Пример решения: ER-диаграмма</h1>
+      <span class="time-badge">⏱ 20 минут</span>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <strong>Что нужно сдать:</strong> файл <code>.pdf</code> с диаграммой, в которой видны все таблицы,
+    их атрибуты, первичные (PK) и внешние ключи (FK), а также связи между таблицами.
+  </div>
+
+  <!-- ШАГ 1 -->
+  <h2>Шаг 1. Читаем документы и находим сущности</h2>
+  <p>Каждый документ из приложения — это подсказка. Смотрим, что в нём есть, и выделяем объекты реального мира.</p>
+
+  <div class="doc-box">
+    <strong>Документ «Заказ покупателя»</strong><br>
+    В нём есть: <em>покупатель (заказчик)</em>, <em>список продукции</em>, количество, цена.<br>
+    → Видим 2 объекта: <strong>Заказчики</strong> и <strong>Продукция</strong>, а между ними — <strong>Заказ</strong>.
+  </div>
+  <div class="doc-box">
+    <strong>Документ «Производство»</strong><br>
+    В нём есть: <em>продукция</em> и <em>список материалов</em> с количеством.<br>
+    → Видим ещё 1 объект: <strong>Материалы</strong>.
+  </div>
+  <div class="doc-box">
+    <strong>Документ «Спецификация»</strong><br>
+    В нём описаны <em>нормы расхода материалов</em> для производства одного изделия.<br>
+    → Видим объект: <strong>Спецификация</strong> — это рецепт продукции.
+  </div>
+  <div class="doc-box">
+    <strong>Документ «Цены»</strong><br>
+    Цены на продукцию и материалы — это просто атрибуты уже найденных объектов.
+  </div>
+
+  <div class="callout success">
+    <strong>Итого выделяем 7 таблиц:</strong><br>
+    Заказчики · Заказы · <em>Состав_заказа</em> · Продукция · Спецификации · <em>Состав_спецификации</em> · Материалы<br><br>
+    <em>Курсивом</em> — «связующие» таблицы, которые появляются там, где связь M:N
+    (один заказ содержит много продуктов, и одна продукция входит во много заказов).
+  </div>
+
+  <!-- ШАГ 2 -->
+  <h2>Шаг 2. Определяем атрибуты каждой таблицы</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Таблица</th><th>Атрибуты (примерные)</th><th>PK</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Заказчики</strong></td><td>наименование, инн, адрес, телефон, является_поставщиком, является_покупателем</td><td>id</td></tr>
+        <tr><td><strong>Заказы</strong></td><td>номер, дата_заказа, <em>заказчик_id</em></td><td>id</td></tr>
+        <tr><td><strong>Состав_заказа</strong></td><td><em>заказ_id</em>, <em>продукция_id</em>, количество, цена</td><td>id</td></tr>
+        <tr><td><strong>Продукция</strong></td><td>наименование, единица_измерения, цена</td><td>id</td></tr>
+        <tr><td><strong>Спецификации</strong></td><td>наименование, <em>продукция_id</em></td><td>id</td></tr>
+        <tr><td><strong>Состав_спецификации</strong></td><td><em>спецификация_id</em>, <em>материал_id</em>, норма_расхода</td><td>id</td></tr>
+        <tr><td><strong>Материалы</strong></td><td>наименование, единица_измерения, цена</td><td>id</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><em>Курсивом</em> — внешние ключи (FK). Они ссылаются на PK другой таблицы.</p>
+
+  <!-- ШАГ 3 -->
+  <h2>Шаг 3. Определяем типы связей</h2>
+
+  <div class="callout">
+    <strong>Правило определения типа связи:</strong><br>
+    Задайте себе вопрос с двух сторон:<br>
+    «Один <em>А</em> может иметь сколько <em>Б</em>?» и «Один <em>Б</em> может принадлежать скольким <em>А</em>?»
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>От</th><th>К</th><th>Вопрос</th><th>Тип</th></tr></thead>
+      <tbody>
+        <tr><td>Заказчики</td><td>Заказы</td><td>Один заказчик — много заказов. Один заказ — один заказчик.</td><td><strong>1 : M</strong></td></tr>
+        <tr><td>Заказы</td><td>Продукция</td><td>В одном заказе — много продуктов. Одна продукция — во многих заказах.</td><td><strong>M : N</strong> → через Состав_заказа</td></tr>
+        <tr><td>Продукция</td><td>Спецификации</td><td>Одна продукция имеет одну спецификацию (или несколько версий). Одна спецификация — для одной продукции.</td><td><strong>1 : M</strong></td></tr>
+        <tr><td>Спецификации</td><td>Материалы</td><td>Одна спецификация содержит много материалов. Один материал входит во много спецификаций.</td><td><strong>M : N</strong> → через Состав_спецификации</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ШАГ 4 -->
+  <h2>Шаг 4. Создаём диаграмму в draw.io</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h3>Открыть draw.io</h3>
+      <p>Перейдите на <a href="https://app.diagrams.net" target="_blank">app.diagrams.net</a> (или откройте установленное приложение). Выберите «Create New Diagram» → «Blank».</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h3>Добавить сущности</h3>
+      <p>В левой панели найдите раздел <strong>Entity Relation</strong> (или используйте поиск «entity»).
+      Перетащите фигуру «Entity» на холст — это будет прямоугольник с названием таблицы вверху и атрибутами ниже.</p>
+      <p>Создайте 7 таких прямоугольников. Подпишите каждый (двойной клик).</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h3>Добавить атрибуты и PK/FK</h3>
+      <p>Кликните на сущность → добавьте строки атрибутов. Перед именем PK-атрибута напишите <strong>PK</strong>,
+      перед FK — <strong>FK</strong>. Например: <code>PK id</code>, <code>FK заказчик_id</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h3>Соединить таблицы линиями</h3>
+      <p>Наведите мышь на край сущности — появится синяя стрелка. Потяните её к другой сущности.
+      На линии дважды кликните, чтобы добавить подпись связи (например, <code>1</code> и <code>M</code>).</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h3>Экспортировать в PDF</h3>
+      <p>Меню <strong>File → Export as → PDF</strong>. Сохраните файл как <code>ER_Diagram.pdf</code>.</p>
+    </div>
+  </div>
+
+  <!-- ШАГ 5 — итоговая схема -->
+  <h2>Итоговая ER-диаграмма</h2>
+
+  <div class="er-diagram">
+    <div class="er-entity">
+      <div class="er-entity-name">Заказчики</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr">наименование</div>
+      <div class="er-attr">инн</div>
+      <div class="er-attr">адрес</div>
+      <div class="er-attr">телефон</div>
+      <div class="er-attr">является_поставщиком</div>
+      <div class="er-attr">является_покупателем</div>
+      <div class="er-rel">↓ 1 : M<br><em>Заказы</em></div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Заказы</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr">номер</div>
+      <div class="er-attr">дата_заказа</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> заказчик_id</div>
+      <div class="er-rel">↓ 1 : M<br><em>Состав_заказа</em></div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Состав_заказа</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> заказ_id</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> продукция_id</div>
+      <div class="er-attr">количество</div>
+      <div class="er-attr">цена</div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Продукция</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr">наименование</div>
+      <div class="er-attr">единица_измерения</div>
+      <div class="er-attr">цена</div>
+      <div class="er-rel">↓ 1 : M<br><em>Спецификации</em></div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Спецификации</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr">наименование</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> продукция_id</div>
+      <div class="er-rel">↓ 1 : M<br><em>Состав_спецификации</em></div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Состав_спецификации</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> спецификация_id</div>
+      <div class="er-attr er-fk"><span class="er-tag fk">FK</span> материал_id</div>
+      <div class="er-attr">норма_расхода</div>
+    </div>
+    <div class="er-entity">
+      <div class="er-entity-name">Материалы</div>
+      <div class="er-attr er-pk"><span class="er-tag pk">PK</span> id</div>
+      <div class="er-attr">наименование</div>
+      <div class="er-attr">единица_измерения</div>
+      <div class="er-attr">цена</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Часто забывают:</strong>
+    <ul style="margin:6px 0 0">
+      <li>Добавить <code>PK</code> и <code>FK</code> метки к атрибутам — без них снимут баллы.</li>
+      <li>Сохранить именно в <code>.pdf</code> — другие форматы не принимаются.</li>
+      <li>Проверить 3НФ: нет ли атрибутов, которые зависят не от PK, а от другого атрибута.</li>
+    </ul>
+  </div>
+
+  <div class="page-nav">
+    <a href="module1.html">← Задание М1</a>
+    <a class="next" href="module2-solution.html">Решение М2 →</a>
+  </div>
+
+</div></main>
+<script src="js/nav.js"></script>
+</body>
+</html>

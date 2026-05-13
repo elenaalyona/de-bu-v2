@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Критерии оценивания — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── источник ── */
+    .source-note{background:#F9FBE7;border:1px solid #F0F4C3;border-radius:6px;padding:10px 14px;font-size:12px;color:#558B2F;margin-bottom:20px}
+
+    /* ── карточка критерия ── */
+    .crit-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:28px}
+    .crit-card-header{padding:14px 20px;color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .crit-card-header .badge{background:rgba(255,255,255,.22);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+    .crit-card-header h2{margin:0;font-size:15px;line-height:1.3;flex:1;min-width:200px}
+    .crit-card-header .meta{font-size:11px;opacity:.8;margin-top:2px}
+    .crit-card-header .pts-box{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 14px;flex-shrink:0;min-width:80px}
+    .crit-card-header .pts-max{font-size:11px;opacity:.8}
+    .crit-card-header .pts-live{font-size:22px;font-weight:800;line-height:1}
+    .crit-card-header .pts-live span{font-size:12px;font-weight:400;opacity:.85}
+
+    /* ── таблица подкритериев ── */
+    .sub-table{width:100%;border-collapse:collapse;font-size:13px}
+    .sub-table th{background:#F5F5F5;padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);font-size:12px;color:#455A64;vertical-align:bottom}
+    .sub-table td{padding:8px 10px;border-bottom:1px solid #ECEFF1;vertical-align:middle;line-height:1.4}
+    .sub-table tr:last-child td{border-bottom:none}
+    .sub-table tr.group-row td{background:#E8EAF6;font-weight:700;font-size:12px;color:#283593;padding:6px 10px;border-bottom:1px solid #C5CAE9}
+    .sub-table td.desc-cell{width:48%}
+    .sub-table td.picker-cell{text-align:center;width:120px}
+    .sub-table td.weight-cell{text-align:center;width:54px;font-size:12px;color:#607D8B}
+    .sub-table td.rowscore-cell{text-align:center;width:64px;font-weight:700;color:var(--primary);font-size:14px}
+
+    /* ── Score picker ── */
+    .sp{display:inline-flex;border-radius:20px;overflow:hidden;border:1px solid #CFD8DC}
+    .sp-btn{border:none;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;background:#F5F5F5;color:#546E7A;transition:all .15s;border-right:1px solid #CFD8DC;line-height:1.4}
+    .sp-btn:last-child{border-right:none}
+    .sp-btn:hover{background:#E3F2FD;color:var(--primary)}
+    .sp-btn.active-0{background:#FFEBEE;color:#B71C1C}
+    .sp-btn.active-1{background:#FFF3E0;color:#E65100}
+    .sp-btn.active-2{background:#E8F5E9;color:#1B5E20}
+
+    /* ── схема оценивания ── */
+    .scheme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 24px}
+    .scheme-cell{border-radius:8px;padding:12px;text-align:center}
+    .sc0{background:#FFEBEE;border:1px solid #FFCDD2}.sc1{background:#FFF3E0;border:1px solid #FFE0B2}.sc2{background:#E8F5E9;border:1px solid #C8E6C9}
+    .scheme-cell .spts{font-size:26px;font-weight:800;display:block;margin-bottom:4px}
+    .scheme-cell .desc{font-size:12px;line-height:1.4}
+    .sc0 .spts{color:#B71C1C}.sc1 .spts{color:#E65100}.sc2 .spts{color:#1B5E20}
+
+    /* ── итоговая шкала ── */
+    .grade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 100px}
+    .grade-cell{border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border)}
+    .grade-cell .mark{font-size:30px;font-weight:800;display:block;margin-bottom:2px}
+    .grade-cell .pts{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+    .g5{background:#E8F5E9}.g4{background:#E3F2FD}.g3{background:#FFF8E1}.g2{background:#FFEBEE}
+    .g5 .mark{color:#1B5E20}.g4 .mark{color:#0D47A1}.g3 .mark{color:#E65100}.g2 .mark{color:#B71C1C}
+
+    /* ── Sticky footer ── */
+    .sticky-footer{
+      position:fixed;bottom:0;left:0;right:0;
+      background:#263238;color:#fff;
+      padding:10px 16px;z-index:200;
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+      box-shadow:0 -2px 12px rgba(0,0,0,.3)
+    }
+    .sf-mod{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.1);border-radius:8px;padding:4px 12px;min-width:72px}
+    .sf-mod .label{font-size:10px;opacity:.75;font-weight:600;text-transform:uppercase}
+    .sf-mod .score{font-size:16px;font-weight:800;line-height:1.2}
+    .sf-mod .max{font-size:10px;opacity:.6}
+    .sf-total{display:flex;flex-direction:column;align-items:center;background:var(--primary);border-radius:10px;padding:6px 18px;min-width:90px;margin-left:auto}
+    .sf-total .label{font-size:10px;opacity:.85;font-weight:600}
+    .sf-total .score{font-size:22px;font-weight:800;line-height:1.2}
+    .sf-total .max{font-size:11px;opacity:.7}
+    .btn-calc{background:#4CAF50;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
+    .btn-calc:hover{background:#388E3C}
+    .btn-reset{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;transition:background .2s}
+    .btn-reset:hover{background:rgba(255,255,255,.25)}
+
+    /* ── Модальное окно результатов ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center;padding:16px}
+    .modal-overlay.visible{display:flex}
+    .modal{background:#fff;border-radius:16px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+    .modal-header{padding:20px 24px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+    .modal-header h2{margin:0;font-size:20px;flex:1}
+    .modal-close{border:none;background:none;font-size:22px;cursor:pointer;color:#607D8B;padding:4px}
+    .modal-body{padding:20px 24px}
+    .modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+    /* Итоговый балл */
+    .result-score-big{text-align:center;margin-bottom:20px}
+    .result-score-big .total{font-size:64px;font-weight:800;line-height:1;color:var(--primary)}
+    .result-score-big .of{font-size:18px;color:#607D8B;margin-top:4px}
+    .result-grade{display:inline-block;font-size:28px;font-weight:800;border-radius:50%;width:56px;height:56px;line-height:56px;text-align:center;margin:8px auto;display:block;margin:8px auto}
+    .rg5{background:#E8F5E9;color:#1B5E20}.rg4{background:#E3F2FD;color:#0D47A1}
+    .rg3{background:#FFF8E1;color:#E65100}.rg2{background:#FFEBEE;color:#B71C1C}
+
+    /* Полоска прогресса модуля */
+    .mod-result{margin-bottom:12px}
+    .mod-result-header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;font-weight:600}
+    .progress-bar-wrap{background:#ECEFF1;border-radius:20px;height:10px;overflow:hidden}
+    .progress-bar-fill{height:100%;border-radius:20px;transition:width .4s ease}
+
+    /* Предупреждение */
+    .warning-box{background:#FFF8E1;border:2px solid #FFB300;border-radius:10px;padding:16px 18px;margin-top:20px}
+    .warning-box .warning-title{font-size:14px;font-weight:700;color:#E65100;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+    .warning-box p{font-size:13px;line-height:1.6;color:#5D4037;margin:0}
+
+    /* Print */
+    @media print{
+      .sticky-footer{display:none}
+      .modal-overlay{display:block!important;position:static;background:none;padding:0}
+      .modal{max-height:none;box-shadow:none;border:1px solid #ddd}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right"><span class="header-badge">09.02.07 · ГИА · Базовый</span></div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main"><div class="content">
+
+  <div class="breadcrumb">
+    <a href="index.html">Главная</a> › <span>Критерии оценивания</span>
+  </div>
+  <h1>Критерии оценивания ДЭ БУ</h1>
+
+  <div class="source-note">
+    Источник: КОД 09.02.07-5-2026 «Информационные системы и программирование», Том 1.
+    Таблица № 7 — распределение баллов по критериям ГИА ДЭ базового уровня.
+    Схема оценивания подкритериев — Таблица № 1.5 (Приложение 1 к Тому 1).
+  </div>
+
+  <!-- СВОДНАЯ ТАБЛИЦА КРИТЕРИЕВ -->
+  <h2>Таблица 7 КОД — критерии оценивания ДЭ БУ</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Вид деятельности</th><th>Критерий оценивания</th><th>Мод.</th><th style="text-align:center">Баллы</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="5" style="background:#EDE7F6;font-weight:600;font-size:13px;color:#4527A0;vertical-align:top">Проектирование и разработка информационных систем</td>
+          <td>Сбор исходных данных для разработки проектной документации на ИС</td>
+          <td><span style="background:#E3F2FD;color:#0D47A1;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М1</span></td>
+          <td style="text-align:center;font-weight:700">6,00</td></tr>
+        <tr><td>Произведение разработки модулей ИС в соответствии с ТЗ</td>
+          <td><span style="background:#F3E5F5;color:#6A1B9A;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М4</span></td>
+          <td style="text-align:center;font-weight:700">10,00</td></tr>
+        <tr><td>Разработка подсистем безопасности ИС в соответствии с ТЗ</td>
+          <td><span style="background:#F3E5F5;color:#6A1B9A;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М4</span></td>
+          <td style="text-align:center;font-weight:700">8,00</td></tr>
+        <tr><td>Разработка проектной документации на разработку ИС в соответствии с требованиями заказчика</td>
+          <td><span style="background:#E0F2F1;color:#004D40;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М5</span></td>
+          <td style="text-align:center;font-weight:700">6,00</td></tr>
+        <tr><td>Использование современных средств поиска, анализа и интерпретации информации и ИТ</td>
+          <td><span style="background:#E3F2FD;color:#0D47A1;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М1</span>&nbsp;<span style="background:#F3E5F5;color:#6A1B9A;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М4</span></td>
+          <td style="text-align:center;font-weight:700">3,00</td></tr>
+        <tr><td rowspan="2" style="background:#E8F5E9;font-weight:600;font-size:13px;color:#1B5E20;vertical-align:top">Соадминистрирование баз данных и серверов</td>
+          <td>Осуществление администрирования отдельных компонент серверов</td>
+          <td><span style="background:#E8F5E9;color:#1B5E20;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М2</span></td>
+          <td style="text-align:center;font-weight:700">6,00</td></tr>
+        <tr><td>Выявление технических проблем в процессе эксплуатации баз данных и серверов</td>
+          <td><span style="background:#E8F5E9;color:#1B5E20;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М2</span>&nbsp;<span style="background:#FFF3E0;color:#E65100;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">М3</span></td>
+          <td style="text-align:center;font-weight:700">11,00</td></tr>
+        <tr style="background:var(--primary);color:#fff;font-weight:700">
+          <td colspan="3" style="padding:10px 12px">ИТОГО</td>
+          <td style="text-align:center;font-size:18px;padding:10px 12px">50,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- СХЕМА ОЦЕНИВАНИЯ -->
+  <h2>Схема оценивания (Таблица 1.5 КОД)</h2>
+  <div class="scheme-grid">
+    <div class="scheme-cell sc2"><span class="spts">2</span><span class="desc">Действие выполнено <strong>в полной мере</strong> согласно требованиям</span></div>
+    <div class="scheme-cell sc1"><span class="spts">1</span><span class="desc">Действие выполнено, но <strong>ниже требований</strong> (незначительные ошибки)</span></div>
+    <div class="scheme-cell sc0"><span class="spts">0</span><span class="desc">Действие <strong>не выполнено</strong>, результат отсутствует</span></div>
+  </div>
+  <p style="font-size:13px;color:#607D8B;margin-top:-12px">
+    Итоговый балл подкритерия = выбранная оценка (0/1/2) × вес.
+    Нажимайте кнопки <strong>[0] [1] [2]</strong> в каждой строке — итог пересчитывается автоматически.
+  </p>
+
+  <!-- ══════════════════════════════
+       КРИТЕРИЙ 1 — Модуль 1
+  ══════════════════════════════ -->
+  <div class="crit-card" data-crit="c1">
+    <div class="crit-card-header" style="background:#1565C0">
+      <div class="badge">М1 · 20 мин.</div>
+      <div class="title">
+        <h2>Сбор исходных данных для разработки ПД на ИС</h2>
+        <div class="meta">Умение: выполнять анализ предметной области · ER-диаграмма</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c1">0,0<span>/6</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Анализ документов и выделение сущностей</td></tr>
+          <tr>
+            <td class="desc-cell">Из документа «Заказ покупателя» выделены сущности «Заказы» и «Заказчики» с их атрибутами<br><small style="color:#607D8B">0 — не выделены · 1 — только одна · 2 — обе верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s1" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Из документов «Спецификация» и «Производство» выделены сущности «Спецификации», «Состав_спецификации» и «Материалы»<br><small style="color:#607D8B">0 — не выделены · 1 — 1–2 из 3 · 2 — все три</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s2" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Таблица «Продукция» выделена, атрибуты (наименование, ед_изм, цена) соответствуют документам<br><small style="color:#607D8B">0 — отсутствует · 1 — есть, атрибуты не полные · 2 — верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s3" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s3">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Проектирование связей и ключей</td></tr>
+          <tr>
+            <td class="desc-cell">Для связей M:N введены промежуточные таблицы «Состав_заказа» и «Состав_спецификации»<br><small style="color:#607D8B">0 — нет · 1 — только одна · 2 — обе присутствуют</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s4" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s4">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Первичный ключ (PK) явно обозначен в каждой из 7 таблиц<br><small style="color:#607D8B">0 — PK нигде · 1 — в части таблиц · 2 — во всех 7</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s5" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s5">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Все 6 внешних ключей (FK) расставлены корректно, ссылочная целостность обеспечена. Диаграмма соответствует 3НФ. Именование таблиц и атрибутов осмысленное и согласованное.<br><small style="color:#607D8B">0 — FK нет, нарушения 3НФ · 1 — частично · 2 — всё верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c1_s6" data-weight="0.5" data-crit="c1" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c1_s6">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 5 (М1 часть) ══ -->
+  <div class="crit-card" data-crit="c5">
+    <div class="crit-card-header" style="background:#37474F">
+      <div class="badge">М1 + М4</div>
+      <div class="title">
+        <h2>Использование современных средств поиска, анализа и интерпретации информации и ИТ</h2>
+        <div class="meta">ОК «Использовать современные средства» · инструменты + требования к разработке</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c5">0,0<span>/3</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Модуль 1 — применение инструментов для диаграмм</td></tr>
+          <tr>
+            <td class="desc-cell">Для построения ER-диаграммы использован специализированный инструмент (draw.io, ERDPlus, MySQL Workbench и аналогичные), а не редактор общего назначения<br><small style="color:#607D8B">0 — не использован · 1 — · 2 — диаграмма в специализированном ПО</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c5_s1" data-weight="0.5" data-crit="c5" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c5_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Диаграмма экспортирована в PDF, всё содержимое читаемо, отсутствует обрезка<br><small style="color:#607D8B">0 — не PDF или нечитаем · 1 — PDF, частично обрезана · 2 — полностью корректно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c5_s2" data-weight="0.5" data-crit="c5" data-mod="m1"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c5_s2">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Модуль 4 — соответствие GUI требованиям к разработке</td></tr>
+          <tr>
+            <td class="desc-cell">Графический интерфейс разработан в соответствии с «Требованиями к разработке»: заголовки форм, наименования элементов управления, минимальные размеры, единый стиль<br><small style="color:#607D8B">0 — не соответствует · 1 — частично · 2 — полностью соответствует</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c5_s3" data-weight="0.5" data-crit="c5" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c5_s3">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 6 — Модуль 2 ══ -->
+  <div class="crit-card" data-crit="c6">
+    <div class="crit-card-header" style="background:#2E7D32">
+      <div class="badge">М2 · 30 мин.</div>
+      <div class="title">
+        <h2>Осуществление администрирования отдельных компонент серверов</h2>
+        <div class="meta">Умение: проектировать и создавать базы данных</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c6">0,0<span>/6</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Создание базы данных и структуры таблиц</td></tr>
+          <tr>
+            <td class="desc-cell">База данных создана на сервере MySQL с корректным именем и кодировкой utf8mb4<br><small style="color:#607D8B">0 — БД нет · 1 — БД есть, кодировка неверная · 2 — всё верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s1" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Созданы все 7 таблиц (zakazchiki, produktsiya, materialy, spetsifikatsii, sostav_spetsifikatsii, zakazy, sostav_zakaza)<br><small style="color:#607D8B">0 — менее 4 · 1 — 4–6 таблиц · 2 — все 7</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s2" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Типы данных полей корректны: VARCHAR для строк, INT/AUTO_INCREMENT для ID, DECIMAL(10,2) для цен, DECIMAL(10,4) для норм расхода, DATE, TINYINT(1)<br><small style="color:#607D8B">0 — не соответствуют · 1 — частично · 2 — все корректны</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s3" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s3">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">PRIMARY KEY заданы во всех 7 таблицах; для числовых PK установлен AUTO_INCREMENT<br><small style="color:#607D8B">0 — PK нет · 1 — в части таблиц · 2 — во всех таблицах</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s4" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s4">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Все 6 внешних ключей реализованы через FOREIGN KEY … REFERENCES с указанием ON DELETE / ON UPDATE<br><small style="color:#607D8B">0 — FK не через FOREIGN KEY · 1 — FK без ON DELETE/UPDATE · 2 — всё верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s5" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s5">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Импорт данных</td></tr>
+          <tr>
+            <td class="desc-cell">Данные из Заказчики.json импортированы в таблицу zakazchiki: все 6 записей присутствуют, поля заполнены корректно, кодировка не нарушена<br><small style="color:#607D8B">0 — не импортированы · 1 — частично или с ошибками · 2 — все 6 записей</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c6_s6" data-weight="0.5" data-crit="c6" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c6_s6">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 7 — Модуль 2 (часть) ══ -->
+  <div class="crit-card" data-crit="c7m2">
+    <div class="crit-card-header" style="background:#00695C">
+      <div class="badge">М2 · дополнительно</div>
+      <div class="title">
+        <h2>Выявление технических проблем эксплуатации БД — часть М2 (качество БД)</h2>
+        <div class="meta">Умение: добавлять, обновлять, удалять данные · целостность структуры и тестовых данных</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c7m2">0,0<span>/5</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Качество структуры и данных</td></tr>
+          <tr>
+            <td class="desc-cell">Структура БД (таблицы, поля, связи) строго соответствует ER-диаграмме из Модуля 1<br><small style="color:#607D8B">0 — существенные расхождения · 1 — незначительные · 2 — полное соответствие</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m2_s1" data-weight="0.5" data-crit="c7m2" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m2_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Тестовые данные внесены во все таблицы: ≥3 продукции, ≥5 материалов, спецификации на каждую продукцию, ≥1 заказ с позициями<br><small style="color:#607D8B">0 — нет данных · 1 — в части таблиц · 2 — все таблицы заполнены</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m2_s2" data-weight="0.5" data-crit="c7m2" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m2_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Таблица «Пользователи» (polzovateli) создана с полями: id (PK, AUTO), login (UNIQUE), parol, rol, zablokirovan (TINYINT), popytki (INT)<br><small style="color:#607D8B">0 — нет · 1 — созда на, отсутствуют поля · 2 — все поля</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m2_s3" data-weight="0.5" data-crit="c7m2" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m2_s3">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Внесены тестовые пользователи: минимум 1 «Администратор» и 1 «Пользователь»<br><small style="color:#607D8B">0 — нет · 1 — только один тип · 2 — оба типа</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m2_s4" data-weight="0.5" data-crit="c7m2" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m2_s4">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Пароли тестовых пользователей хранятся в виде хэша SHA-256, а не в открытом тексте<br><small style="color:#607D8B">0 — открытый текст · 1 — · 2 — SHA-256 хэш</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m2_s5" data-weight="0.5" data-crit="c7m2" data-mod="m2"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m2_s5">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 7 — Модуль 3 ══ -->
+  <div class="crit-card" data-crit="c7m3">
+    <div class="crit-card-header" style="background:#E65100">
+      <div class="badge">М3 · 20 мин.</div>
+      <div class="title">
+        <h2>Выявление технических проблем эксплуатации БД — часть М3 (SQL-запрос)</h2>
+        <div class="meta">Умение: выполнять запросы на выборку и обработку данных на языке SQL</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c7m3">0,0<span>/6</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Синтаксис и структура запроса</td></tr>
+          <tr>
+            <td class="desc-cell">SQL-запрос выполняется СУБД без синтаксических ошибок и возвращает результирующий набор<br><small style="color:#607D8B">0 — ошибка синтаксиса · 1 — · 2 — запрос работает</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s1" data-weight="0.5" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m3_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">В запросе задействованы все 7 необходимых таблиц: zakazy, zakazchiki, sostav_zakaza, produktsiya, spetsifikatsii, sostav_spetsifikatsii, materialy<br><small style="color:#607D8B">0 — менее 4 · 1 — 4–6 · 2 — все 7</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s2" data-weight="0.5" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m3_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Все условия JOIN корректны: FK одной таблицы сопоставляется с PK другой<br><small style="color:#607D8B">0 — JOIN нет/неверны · 1 — часть верна · 2 — все корректны</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s3" data-weight="0.5" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m3_s3">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Расчётная логика</td></tr>
+          <tr>
+            <td class="desc-cell">Реализована корректная формула: количество_в_заказе × SUM(норма_расхода × цена_материала)<br><small style="color:#607D8B">0 — формула неверна · 1 — частично верна · 2 — полностью верна</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s4" data-weight="1.0" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c7m3_s4">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Применены SUM и GROUP BY, итог агрегирован по заказу; ROUND(…,2) применён<br><small style="color:#607D8B">0 — нет агрегации · 1 — SUM/GROUP BY без ROUND · 2 — всё верно</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s5" data-weight="0.5" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m3_s5">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Результат запроса содержит: номер заказа, дату, наименование заказчика, вычисленную стоимость<br><small style="color:#607D8B">0 — нужные поля отсутствуют · 1 — часть полей · 2 — все обязательные поля</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c7m3_s6" data-weight="0.5" data-crit="c7m3" data-mod="m3"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c7m3_s6">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 2 — Модуль 4 (разработка модулей) ══ -->
+  <div class="crit-card" data-crit="c2">
+    <div class="crit-card-header" style="background:#6A1B9A">
+      <div class="badge">М4 · 60 мин.</div>
+      <div class="title">
+        <h2>Произведение разработки модулей ИС в соответствии с техническим заданием</h2>
+        <div class="meta">Навык: программировать по ТЗ · Умение: решать прикладные вопросы программирования</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c2">0,0<span>/10</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Форма авторизации</td></tr>
+          <tr>
+            <td class="desc-cell">Разработана форма авторизации: текстовое поле «Логин», поле «Пароль» (с маскировкой *), кнопка «Войти»<br><small style="color:#607D8B">0 — формы нет · 1 — не все элементы · 2 — все три элемента</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s1" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Поля «Логин» и «Пароль» обязательны: при нажатии «Войти» с пустым полем — сообщение об ошибке, вход не выполняется<br><small style="color:#607D8B">0 — проверки нет · 1 — одно поле · 2 — оба поля</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s2" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">При неверных данных выводится точный текст: «Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные»<br><small style="color:#607D8B">0 — нет · 1 — другой текст · 2 — точный текст</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s3" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s3">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">После успешного входа выводится точный текст: «Вы успешно авторизовались»<br><small style="color:#607D8B">0 — нет · 1 — другой текст · 2 — точный текст</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s4" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s4">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Аутентификация по таблице «Пользователи»: пара логин/пароль сверяется с БД; пароль хранится как SHA-256 хэш и сравнивается с хэшем введённого значения<br><small style="color:#607D8B">0 — без БД · 1 — через БД, без хэша · 2 — БД + SHA-256</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s5" data-weight="1.0" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c2_s5">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Рабочий стол администратора</td></tr>
+          <tr>
+            <td class="desc-cell">Реализован рабочий стол администратора (отдельная форма): при входе с ролью «Администратор» открывается панель управления, у «Пользователя» — свой рабочий стол<br><small style="color:#607D8B">0 — нет панели · 1 — есть, без разграничения · 2 — разграничение работает</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s6" data-weight="1.0" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c2_s6">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Добавление новых пользователей: ввод логина, пароля, роли + сохранение в таблицу «Пользователи»<br><small style="color:#607D8B">0 — нет · 1 — есть, без записи в БД · 2 — работает с БД</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s7" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s7">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">При добавлении пользователя проверяется уникальность логина: если занят — выводится сообщение, запись не создаётся<br><small style="color:#607D8B">0 — нет проверки · 1 — проверка есть без сообщения · 2 — проверка + сообщение</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s8" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s8">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Изменение данных пользователей (роль, другие атрибуты); изменения сохраняются в БД<br><small style="color:#607D8B">0 — нет · 1 — есть без записи в БД · 2 — работает с БД</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c2_s9" data-weight="0.5" data-crit="c2" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c2_s9">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 3 — Модуль 4 (безопасность) ══ -->
+  <div class="crit-card" data-crit="c3">
+    <div class="crit-card-header" style="background:#880E4F">
+      <div class="badge">М4 · безопасность</div>
+      <div class="title">
+        <h2>Разработка подсистем безопасности ИС в соответствии с техническим заданием</h2>
+        <div class="meta">Умение: разрабатывать графический интерфейс · Навык: реализация безопасности</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c3">0,0<span>/8</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Интерактивная капча (CAPTCHA)</td></tr>
+          <tr>
+            <td class="desc-cell">На форме авторизации присутствует капча из 4 фрагментов изображения (из приложения к заданию)<br><small style="color:#607D8B">0 — нет · 1 — есть, не из приложения · 2 — 4 фрагмента из приложения</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s1" data-weight="0.5" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c3_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Реализован механизм сборки: пользователь может переставлять фрагменты (произвольный метод — клик, перетаскивание и т.д.)<br><small style="color:#607D8B">0 — взаимодействия нет · 1 — есть, некорректно · 2 — работает</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s2" data-weight="0.5" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c3_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Система проверяет правильность расположения фрагментов и выдаёт визуальную обратную связь<br><small style="color:#607D8B">0 — нет проверки · 1 — проверка без обратной связи · 2 — проверка + обратная связь</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s3" data-weight="1.0" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c3_s3">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">При неверно собранном пазле вход невозможен (кнопка «Войти» недоступна или выводится сообщение)<br><small style="color:#607D8B">0 — вход возможен без капчи · 1 — · 2 — блокировка реализована</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s4" data-weight="0.5" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c3_s4">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Блокировка учётной записи</td></tr>
+          <tr>
+            <td class="desc-cell">При 3 неверных попытках подряд (пароль ИЛИ пазл) учётная запись блокируется в БД (zablokirovan = 1, popytki учитываются)<br><small style="color:#607D8B">0 — нет блокировки · 1 — счётчик без записи в БД · 2 — блокировка в БД</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s5" data-weight="1.0" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c3_s5">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">При попытке входа с заблокированного аккаунта выводится точный текст: «Вы заблокированы. Обратитесь к администратору»<br><small style="color:#607D8B">0 — нет · 1 — другой текст · 2 — точный текст</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s6" data-weight="0.5" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c3_s6">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">В административной панели реализовано снятие блокировки: после снятия пользователь может снова авторизоваться, признак в БД сбрасывается<br><small style="color:#607D8B">0 — нет · 1 — кнопка без записи в БД · 2 — работает с БД</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c3_s7" data-weight="0.5" data-crit="c3" data-mod="m4"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c3_s7">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ КРИТЕРИЙ 4 — Модуль 5 ══ -->
+  <div class="crit-card" data-crit="c4">
+    <div class="crit-card-header" style="background:#00838F">
+      <div class="badge">М5 · 20 мин.</div>
+      <div class="title">
+        <h2>Разработка проектной документации на разработку ИС в соответствии с требованиями заказчика</h2>
+        <div class="meta">Практический опыт: разрабатывать проектную документацию · ГОСТ 19.404–79 / 19.201–78 / 19.505–79</div>
+      </div>
+      <div class="pts-box">
+        <div class="pts-live" id="live_c4">0,0<span>/6</span></div>
+        <div class="pts-max">баллов</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="sub-table">
+        <thead><tr><th class="desc-cell">Проверяемое действие</th><th>Оценка (0/1/2)</th><th>Вес</th><th>Итог</th></tr></thead>
+        <tbody>
+          <tr class="group-row"><td colspan="4">Пояснительная записка (ГОСТ 19.404–79)</td></tr>
+          <tr>
+            <td class="desc-cell">Раздел «Общие сведения»: наименование программы, язык разработки, СУБД, платформа, дата, разработчик<br><small style="color:#607D8B">0 — нет · 1 — частично · 2 — все поля</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c4_s1" data-weight="0.5" data-crit="c4" data-mod="m5"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c4_s1">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Подробное описание функционального назначения: авторизация, роли пользователей, капча, блокировка аккаунта, административная панель<br><small style="color:#607D8B">0 — нет · 1 — общее без деталей · 2 — все функции описаны</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c4_s2" data-weight="0.5" data-crit="c4" data-mod="m5"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c4_s2">0,0</td>
+          </tr>
+          <tr>
+            <td class="desc-cell">Перечень всех основных классов (User.cs, HashHelper.cs, DbHelper.cs, LoginForm.cs, AdminForm.cs) с описанием их назначения<br><small style="color:#607D8B">0 — нет · 1 — часть классов · 2 — все с описанием</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c4_s3" data-weight="0.5" data-crit="c4" data-mod="m5"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c4_s3">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Описание методов (обязательно по заданию)</td></tr>
+          <tr>
+            <td class="desc-cell">Таблица/перечень методов с указанием: имя, класс, параметры (имя + тип), тип возврата, краткое описание<br><small style="color:#607D8B">0 — нет · 1 — методы без параметров · 2 — полная таблица</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c4_s4" data-weight="1.0" data-crit="c4" data-mod="m5"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">1,0</td><td class="rowscore-cell" id="rs_c4_s4">0,0</td>
+          </tr>
+          <tr class="group-row"><td colspan="4">Дополнительный документ</td></tr>
+          <tr>
+            <td class="desc-cell">Разработан ТЗ (ГОСТ 19.201–78) или Руководство пользователя (ГОСТ 19.505–79) с обязательными разделами по ГОСТ<br><small style="color:#607D8B">0 — нет · 1 — без структуры ГОСТ · 2 — по ГОСТ</small></td>
+            <td class="picker-cell"><div class="sp" data-subid="c4_s5" data-weight="0.5" data-crit="c4" data-mod="m5"><button class="sp-btn active-0" data-val="0">0</button><button class="sp-btn" data-val="1">1</button><button class="sp-btn" data-val="2">2</button></div></td>
+            <td class="weight-cell">0,5</td><td class="rowscore-cell" id="rs_c4_s5">0,0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ШКАЛА ОЦЕНОК -->
+  <h2>Шкала итоговых оценок</h2>
+  <div class="grade-grid">
+    <div class="grade-cell g5"><span class="mark">5</span><span class="pts">45–50 баллов</span><div style="font-size:12px;color:#555">Все критерии выполнены полностью</div></div>
+    <div class="grade-cell g4"><span class="mark">4</span><span class="pts">35–44 балла</span><div style="font-size:12px;color:#555">Большинство выполнено, единичные ошибки</div></div>
+    <div class="grade-cell g3"><span class="mark">3</span><span class="pts">22–34 балла</span><div style="font-size:12px;color:#555">Часть не выполнена, работа частична</div></div>
+    <div class="grade-cell g2"><span class="mark">2</span><span class="pts">0–21 балл</span><div style="font-size:12px;color:#555">Большинство требований не выполнено</div></div>
+  </div>
+
+</div></main>
+
+<!-- ══════════════════ STICKY FOOTER ══════════════════ -->
+<div class="sticky-footer" id="stickyFooter">
+  <div class="sf-mod">
+    <div class="label">М1</div>
+    <div class="score" id="sf_m1">0,0</div>
+    <div class="max">/8 б.</div>
+  </div>
+  <div class="sf-mod">
+    <div class="label">М2</div>
+    <div class="score" id="sf_m2">0,0</div>
+    <div class="max">/11 б.</div>
+  </div>
+  <div class="sf-mod">
+    <div class="label">М3</div>
+    <div class="score" id="sf_m3">0,0</div>
+    <div class="max">/6 б.</div>
+  </div>
+  <div class="sf-mod">
+    <div class="label">М4</div>
+    <div class="score" id="sf_m4">0,0</div>
+    <div class="max">/19 б.</div>
+  </div>
+  <div class="sf-mod">
+    <div class="label">М5</div>
+    <div class="score" id="sf_m5">0,0</div>
+    <div class="max">/6 б.</div>
+  </div>
+  <div class="sf-total">
+    <div class="label">ИТОГО</div>
+    <div class="score" id="sf_total">0,0</div>
+    <div class="max">из 50 баллов</div>
+  </div>
+  <button class="btn-calc" id="btnCalc">📊 Подсчитать результат</button>
+  <button class="btn-reset" id="btnReset">↺ Сбросить</button>
+</div>
+
+<!-- ══════════════════ МОДАЛЬНОЕ ОКНО ══════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📊 Результат самооценки</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Итоговый балл и оценка -->
+      <div class="result-score-big">
+        <div class="total" id="res_total">0,0</div>
+        <div class="of">из 50 баллов</div>
+        <div id="res_grade_circle" class="result-grade rg2">2</div>
+        <div id="res_grade_text" style="text-align:center;font-size:14px;color:#607D8B;margin-top:4px"></div>
+      </div>
+
+      <!-- Разбивка по модулям -->
+      <h3 style="margin-bottom:12px">Результат по модулям</h3>
+
+      <div class="mod-result">
+        <div class="mod-result-header">
+          <span>Модуль 1 — ER-диаграмма</span>
+          <span id="res_m1">0,0 / 8 б.</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar_m1" style="width:0%;background:#1565C0"></div>
+        </div>
+      </div>
+      <div class="mod-result">
+        <div class="mod-result-header">
+          <span>Модуль 2 — База данных</span>
+          <span id="res_m2">0,0 / 11 б.</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar_m2" style="width:0%;background:#2E7D32"></div>
+        </div>
+      </div>
+      <div class="mod-result">
+        <div class="mod-result-header">
+          <span>Модуль 3 — SQL-запрос</span>
+          <span id="res_m3">0,0 / 6 б.</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar_m3" style="width:0%;background:#E65100"></div>
+        </div>
+      </div>
+      <div class="mod-result">
+        <div class="mod-result-header">
+          <span>Модуль 4 — Разработка ИС</span>
+          <span id="res_m4">0,0 / 19 б.</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar_m4" style="width:0%;background:#6A1B9A"></div>
+        </div>
+      </div>
+      <div class="mod-result">
+        <div class="mod-result-header">
+          <span>Модуль 5 — Документация</span>
+          <span id="res_m5">0,0 / 6 б.</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar_m5" style="width:0%;background:#00838F"></div>
+        </div>
+      </div>
+
+      <!-- Не выполненные критерии -->
+      <div id="res_gaps_section" style="display:none;margin-top:16px">
+        <h3>Что не выполнено (оценка 0)</h3>
+        <ul id="res_gaps_list" style="font-size:13px;line-height:1.8;color:#B71C1C;margin:0;padding-left:20px"></ul>
+      </div>
+
+      <!-- ПРЕДУПРЕЖДЕНИЕ -->
+      <div class="warning-box">
+        <div class="warning-title">⚠ Важно — ознакомительный характер</div>
+        <p>Данные критерии оценивания разработаны преподавателями образовательной организации на основе официального КОД 09.02.07-5-2026 и носят исключительно <strong>ознакомительный и учебный характер</strong>.</p>
+        <p style="margin-top:8px">На реальном демонстрационном экзамене оценивание производится <strong>главным экспертом и членами экспертной группы</strong> в соответствии с официальным КОД ИРПО. Формулировки подкритериев, веса и итоговые баллы на экзамене <strong>могут отличаться</strong> от представленных. Результат данной самооценки не является официальным и не влияет на итоги ГИА.</p>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn-reset" id="modalReset" style="background:#ECEFF1;color:#263238">↺ Сбросить и начать заново</button>
+      <button onclick="window.print()" style="background:#607D8B;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer">🖨 Распечатать</button>
+      <button id="modalClose2" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script>
+/* ════════════════════════════════════════════════
+   Данные подкритериев
+   critKey → для обновления live-отображения в заголовке
+   modKey  → для подсчёта баллов по модулям
+   ════════════════════════════════════════════════ */
+const SUB_META = {};
+const CRIT_MAX = { c1:6, c5:3, c6:6, c7m2:5, c7m3:6, c2:10, c3:8, c4:6 };
+const MOD_MAX  = { m1:8, m2:11, m3:6, m4:19, m5:6 };
+
+/* Инициализация пикеров */
+document.querySelectorAll('.sp').forEach(picker => {
+  const id     = picker.dataset.subid;
+  const weight = parseFloat(picker.dataset.weight);
+  const crit   = picker.dataset.crit;
+  const mod    = picker.dataset.mod;
+  SUB_META[id] = { weight, crit, mod, val: 0, label: '' };
+
+  // Подпись для списка "что не сделано"
+  const row = picker.closest('tr');
+  if (row) {
+    const descEl = row.querySelector('.desc-cell');
+    if (descEl) SUB_META[id].label = descEl.textContent.split('\n')[0].trim();
+  }
+
+  picker.querySelectorAll('.sp-btn').forEach(btn => {
+    const v = parseInt(btn.dataset.val);
+    // Первоначально выделяем кнопку 0
+    if (v === 0) btn.classList.add('active-0');
+
+    btn.addEventListener('click', () => {
+      // Снять активный класс со всех кнопок пикера
+      picker.querySelectorAll('.sp-btn').forEach(b => {
+        b.classList.remove('active-0','active-1','active-2');
+      });
+      btn.classList.add('active-' + v);
+      SUB_META[id].val = v;
+      updateAll();
+    });
+  });
+});
+
+/* ── Пересчёт ── */
+function updateAll() {
+  const critScores = {};
+  const modScores  = { m1:0, m2:0, m3:0, m4:0, m5:0 };
+
+  Object.keys(SUB_META).forEach(id => {
+    const s = SUB_META[id];
+    const score = s.val * s.weight;
+    critScores[s.crit] = (critScores[s.crit] || 0) + score;
+    modScores[s.mod]  += score;
+  });
+
+  // Live в заголовке каждой карточки
+  Object.keys(critScores).forEach(k => {
+    const el = document.getElementById('live_' + k);
+    if (el) {
+      const max = CRIT_MAX[k] || 0;
+      el.innerHTML = fmt(critScores[k]) + '<span>/' + max + '</span>';
+    }
+  });
+
+  // Каждая строка
+  Object.keys(SUB_META).forEach(id => {
+    const el = document.getElementById('rs_' + id);
+    if (el) el.textContent = fmt(SUB_META[id].val * SUB_META[id].weight);
+  });
+
+  // Sticky footer
+  const total = Object.values(modScores).reduce((a,b)=>a+b,0);
+  Object.keys(modScores).forEach(k => {
+    const el = document.getElementById('sf_' + k);
+    if (el) el.textContent = fmt(modScores[k]);
+  });
+  document.getElementById('sf_total').textContent = fmt(total);
+
+  return { critScores, modScores, total };
+}
+
+function fmt(v) {
+  return Number.isInteger(v) ? v.toFixed(1) : (Math.round(v*10)/10).toFixed(1);
+}
+
+/* ── Показать результаты ── */
+function showResults() {
+  const { modScores, total } = updateAll();
+
+  document.getElementById('res_total').textContent = fmt(total);
+
+  // Оценка
+  let grade = 2, gradeClass = 'rg2', gradeText = 'Требуется значительная доработка';
+  if (total >= 45) { grade = 5; gradeClass = 'rg5'; gradeText = 'Отлично — все критерии выполнены'; }
+  else if (total >= 35) { grade = 4; gradeClass = 'rg4'; gradeText = 'Хорошо — допущены отдельные ошибки'; }
+  else if (total >= 22) { grade = 3; gradeClass = 'rg3'; gradeText = 'Удовлетворительно — часть требований не выполнена'; }
+
+  const circle = document.getElementById('res_grade_circle');
+  circle.textContent = grade;
+  circle.className = 'result-grade ' + gradeClass;
+  document.getElementById('res_grade_text').textContent = gradeText;
+
+  // Полоски по модулям
+  const modConfig = [
+    { key:'m1', id:'res_m1', bar:'bar_m1', max:8 },
+    { key:'m2', id:'res_m2', bar:'bar_m2', max:11 },
+    { key:'m3', id:'res_m3', bar:'bar_m3', max:6 },
+    { key:'m4', id:'res_m4', bar:'bar_m4', max:19 },
+    { key:'m5', id:'res_m5', bar:'bar_m5', max:6 },
+  ];
+  modConfig.forEach(({ key, id, bar, max }) => {
+    const score = modScores[key] || 0;
+    document.getElementById(id).textContent = fmt(score) + ' / ' + max + ' б.';
+    setTimeout(() => {
+      document.getElementById(bar).style.width = Math.min(100, score/max*100).toFixed(1) + '%';
+    }, 50);
+  });
+
+  // Что не выполнено (val === 0)
+  const gaps = Object.keys(SUB_META)
+    .filter(id => SUB_META[id].val === 0 && SUB_META[id].label)
+    .map(id => SUB_META[id].label);
+
+  const gapsSection = document.getElementById('res_gaps_section');
+  const gapsList    = document.getElementById('res_gaps_list');
+  if (gaps.length > 0) {
+    gapsList.innerHTML = gaps.map(l => `<li>${l}</li>`).join('');
+    gapsSection.style.display = 'block';
+  } else {
+    gapsSection.style.display = 'none';
+  }
+
+  document.getElementById('modalOverlay').classList.add('visible');
+}
+
+/* ── Сброс ── */
+function resetAll() {
+  Object.keys(SUB_META).forEach(id => {
+    SUB_META[id].val = 0;
+    const picker = document.querySelector(`.sp[data-subid="${id}"]`);
+    if (picker) {
+      picker.querySelectorAll('.sp-btn').forEach(b => {
+        b.classList.remove('active-0','active-1','active-2');
+        if (parseInt(b.dataset.val) === 0) b.classList.add('active-0');
+      });
+    }
+  });
+  updateAll();
+}
+
+/* ── Привязки кнопок ── */
+document.getElementById('btnCalc').addEventListener('click', showResults);
+document.getElementById('btnReset').addEventListener('click', resetAll);
+document.getElementById('modalClose').addEventListener('click', () =>
+  document.getElementById('modalOverlay').classList.remove('visible'));
+document.getElementById('modalClose2').addEventListener('click', () =>
+  document.getElementById('modalOverlay').classList.remove('visible'));
+document.getElementById('modalReset').addEventListener('click', () => {
+  document.getElementById('modalOverlay').classList.remove('visible');
+  resetAll();
+});
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('visible');
+});
+
+/* Инициализация */
+updateAll();
+</script>
+</body>
+</html>

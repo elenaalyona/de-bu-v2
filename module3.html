@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль 3. SQL-запрос — ДЭ БУ Вариант 2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle" aria-label="Меню">☰</button>
+  <a class="logo" href="index.html">ДЭ БУ &nbsp;<span>Вариант 2</span></a>
+  <div class="header-right">
+    <span class="header-badge">09.02.07 · ГИА · Базовый</span>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Главная</div>
+    <a href="index.html"><span class="num">🏠</span> Содержание</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Модули</div>
+    <a href="module1.html"><span class="num">1</span> Проектирование ER-диаграммы</a>
+    <a href="module1-solution.html" class="sub">└ Пример решения</a>
+    <a href="module2.html"><span class="num">2</span> Разработка базы данных</a>
+    <a href="module2-solution.html" class="sub">└ Пример решения (SQL)</a>
+    <a href="module3.html"><span class="num">3</span> Создание запроса</a>
+    <a href="module3-solution.html" class="sub">└ Пример решения</a>
+    <a href="module4.html"><span class="num">4</span> Разработка ИС</a>
+    <a href="module4-solution.html" class="sub">└ Пример решения (код)</a>
+    <a href="module5.html"><span class="num">5</span> Проектная документация</a>
+    <a href="module5-solution.html" class="sub">└ Пример документации</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Оценивание</div>
+    <a href="criteria.html"><span class="num">📋</span> Критерии оценивания</a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="content">
+
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a> › <span>Модуль 3</span>
+    </div>
+
+    <div class="module-header">
+      <div class="module-num">3</div>
+      <div class="module-meta">
+        <h1>Создание запроса</h1>
+        <span class="time-badge">⏱ 20 минут</span>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-widget" id="timerWidget" data-seconds="1200" data-label="Модуль 3 · 20 минут">
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" viewBox="0 0 120 120" width="120" height="120">
+          <circle class="t-ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="t-ring-fill" id="tRingFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-time" id="tDisplay">20:00</div>
+          <div class="timer-sub" id="tSub">готов</div>
+        </div>
+      </div>
+      <div class="timer-right">
+        <div class="timer-module-label" id="tLabel"></div>
+        <div class="timer-progress-wrap">
+          <div class="timer-progress-fill" id="tProgressFill"></div>
+        </div>
+        <div class="timer-btn-row">
+          <button class="tbtn tbtn-start" id="tBtnStart">▶ Старт</button>
+          <button class="tbtn tbtn-pause" id="tBtnPause" disabled>⏸ Пауза</button>
+          <button class="tbtn tbtn-reset" id="tBtnReset">↺ Сброс</button>
+        </div>
+        <div id="tBanner" class="timer-banner"></div>
+        <div class="timer-milestones">
+          <span class="milestone" id="ms50">50% — 10:00</span>
+          <span class="milestone" id="ms25">25% — 05:00</span>
+          <span class="milestone" id="ms0">Финиш</span>
+        </div>
+      </div>
+    </div>
+    <div class="timer-float" id="timerFloat">
+      <div class="tf-time" id="tfDisplay">20:00</div>
+      <button class="tf-btn" id="tfBtn">▶</button>
+    </div>
+
+    <div class="callout">
+      <strong>Приложения:</strong> отсутствуют.
+    </div>
+
+    <h2>Задание</h2>
+    <p>Создайте запрос, позволяющий вычислить <strong>полную стоимость заказа покупателя</strong>
+    с учётом следующей информации:</p>
+    <ul>
+      <li>количество изделий в заказе;</li>
+      <li>стоимость всех материалов, использованных для производства данного изделия
+          <strong>(учитывая норму расхода)</strong>.</li>
+    </ul>
+
+    <h2>Логика расчёта</h2>
+    <div class="callout info">
+      <strong>Цена изделия</strong> — это не фиксированная цена из прайса, а себестоимость,
+      рассчитанная через спецификацию:<br><br>
+      <code>себестоимость_изделия = Σ (норма_расхода × цена_материала)</code><br><br>
+      <code>стоимость_позиции = кол-во_в_заказе × себестоимость_изделия</code><br><br>
+      <code>полная_стоимость_заказа = Σ стоимость_позиций</code>
+    </div>
+
+    <h3>Пример расчёта для заказа №1</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Продукция</th><th>Кол-во в заказе</th><th>Себестоимость</th><th>Сумма</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Хлеб белый пшеничный 500г.</td><td>50</td>
+            <td>0,55×42 + 0,005×380 + 0,01×18 + 0,02×95 + 1×3,5 = <strong>30,58</strong></td>
+            <td>50 × 30,58 = <strong>1 529,00</strong></td>
+          </tr>
+          <tr>
+            <td>Батон нарезной 400г.</td><td>30</td>
+            <td>(из спецификации батона)</td><td>30 × себестоимость</td>
+          </tr>
+          <tr>
+            <td>Булочка с изюмом 100г.</td><td>40</td>
+            <td>(из спецификации булочки)</td><td>40 × себестоимость</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Пример SQL-запроса</h2>
+    <pre>SELECT
+    z.id                           AS zakaz_id,
+    z.nomer                        AS nomer_zakaza,
+    z.data_zakaza,
+    zak.naimenovanie               AS zakazchik,
+    p.naimenovanie                 AS produkt,
+    sz.kolichestvo                 AS kol_vo,
+    -- себестоимость единицы изделия через спецификацию
+    SUM(ss.norma_rashoda * m.tsena) AS sebestoimost_edinitsy,
+    -- полная стоимость позиции
+    sz.kolichestvo * SUM(ss.norma_rashoda * m.tsena) AS stoimost_pozitsii
+FROM zakazy z
+JOIN zakazchiki     zak ON zak.id              = z.zakazchik_id
+JOIN sostav_zakaza  sz  ON sz.zakaz_id         = z.id
+JOIN produktsiya    p   ON p.id                = sz.produktsiya_id
+JOIN spetsifikatsii sp  ON sp.produktsiya_id   = p.id
+JOIN sostav_spetsifikatsii ss ON ss.spetsifikatsiya_id = sp.id
+JOIN materialy      m   ON m.id                = ss.material_id
+GROUP BY
+    z.id, z.nomer, z.data_zakaza,
+    zak.naimenovanie, p.naimenovanie, sz.kolichestvo;</pre>
+
+    <h3>Итоговая сумма по всему заказу</h3>
+    <pre>SELECT
+    z.id                       AS zakaz_id,
+    z.nomer                    AS nomer_zakaza,
+    zak.naimenovanie           AS zakazchik,
+    SUM(sz.kolichestvo * mat_cost.sebestoimost) AS polnaya_stoimost_zakaza
+FROM zakazy z
+JOIN zakazchiki zak ON zak.id = z.zakazchik_id
+JOIN sostav_zakaza sz ON sz.zakaz_id = z.id
+JOIN (
+    -- подзапрос: себестоимость каждого продукта
+    SELECT
+        p.id AS produkt_id,
+        SUM(ss.norma_rashoda * m.tsena) AS sebestoimost
+    FROM produktsiya p
+    JOIN spetsifikatsii sp ON sp.produktsiya_id = p.id
+    JOIN sostav_spetsifikatsii ss ON ss.spetsifikatsiya_id = sp.id
+    JOIN materialy m ON m.id = ss.material_id
+    GROUP BY p.id
+) mat_cost ON mat_cost.produkt_id = sz.produktsiya_id
+GROUP BY z.id, z.nomer, zak.naimenovanie;</pre>
+
+    <div class="callout success">
+      <strong>Ожидаемый результат для заказа №1:</strong> полная стоимость с учётом себестоимости
+      по спецификациям всех трёх изделий (хлеб 500г., батон 400г., булочка с изюмом 100г.).
+    </div>
+
+    <div class="callout info" style="margin-top:28px">
+      <strong>📋 Критерии оценивания — Модуль 3 (6 баллов)</strong><br>
+      <span style="font-size:12px;opacity:.8">Таблица 7 КОД: «Выявление технических проблем в процессе эксплуатации БД» — часть (SQL-запросы)</span>
+      <ul style="margin:8px 0 0">
+        <li>Запрос выполняется без синтаксических ошибок — <strong>1 б.</strong></li>
+        <li>В запросе задействованы все 7 необходимых таблиц — <strong>1 б.</strong></li>
+        <li>Все JOIN написаны с корректными условиями (FK → PK) — <strong>1 б.</strong></li>
+        <li>Формула расчёта верна: кол-во × SUM(норма_расхода × цена_материала) — <strong>2 б.</strong></li>
+        <li>Применены SUM, GROUP BY, ROUND; результат агрегирован по заказу — <strong>1 б.</strong></li>
+      </ul>
+      <p style="margin:8px 0 0"><a href="criteria.html">→ Полные критерии с подкритериями (49 пунктов)</a></p>
+    </div>
+
+    <div class="page-nav">
+      <a href="module2.html">← Модуль 2</a>
+      <a class="next" href="module4.html">Модуль 4 →</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/nav.js"></script>
+<script src="js/timer.js"></script>
+</body>
+</html>
